@@ -1,5 +1,5 @@
 const ConciliacionBodega =
-    require("../entities/conciliacionBodega");
+    require("../entities/ConciliacionBodega");
 
 
 const ConciliacionBodegaService = {
