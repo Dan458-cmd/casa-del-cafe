@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Historial de Producción | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="historial.css"
+    >
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <h1>
+            Historial de Producción
+        </h1>
+
+        <h2>
+            Casa del Café
+        </h2>
+
+    </header>
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <nav class="admin-nav">
+
+        <a href="index.html">
+            📊 Dashboard
+        </a>
+
+        <a href="compras.html">
+            ☕ Compras
+        </a>
+
+        <a
+            href="produccion.html"
+            class="activo"
+        >
+            ⚙️ Producción
+        </a>
+
+        <a href="bodega.html">
+            📦 Bodega
+        </a>
+
+        <a href="despacho.html">
+            🚚 Despachos
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================
+         HISTORIAL
+    ====================================== -->
+
+    <section class="seccion">
+
+        <div class="titulo-seccion">
+
+            <h3>
+                Registros de Producción
+            </h3>
+
+            <p>
+                Consulte las partidas procesadas,
+                genere reportes y administre los
+                registros de Producción.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             REPORTES
+        ====================================== -->
+
+        <div class="acciones-reportes">
+
+            <button
+                type="button"
+                id="btnReporteGeneral"
+                class="btn-reporte-general"
+            >
+                📊 Reporte general
+            </button>
+
+
+            <button
+                type="button"
+                id="btnReporteDiario"
+                class="btn-reporte-diario"
+            >
+                📅 Reporte diario
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Fecha</th>
+                        <th>Partida</th>
+                        <th>Cliente</th>
+                        <th>Estado</th>
+                        <th>Proceso</th>
+                        <th>Peso bruto</th>
+                        <th>Quintales</th>
+                        <th>Peso neto</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tablaProduccion">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         EDITAR PRODUCCIÓN
+    ====================================== -->
+
+    <section class="seccion seccion-edicion">
+
+        <div class="titulo-seccion">
+
+            <h3>
+                ✏️ Editar Producción
+            </h3>
+
+            <p>
+                Seleccione un registro del historial
+                para modificar el tipo de proceso.
+            </p>
+
+        </div>
+
+
+        <form id="formEditar">
+
+            <input
+                type="hidden"
+                id="editId"
+            >
+
+
+            <!-- FECHA / PARTIDA -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="editFecha">
+                        Fecha
+                    </label>
+
+                    <input
+                        type="date"
+                        id="editFecha"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="editNumeroPartida">
+                        Número de partida
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editNumeroPartida"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PROCESO / PESO BRUTO -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="editTipoProceso">
+                        Tipo de proceso
+                    </label>
+
+                    <select
+                        id="editTipoProceso"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione un proceso
+                        </option>
+
+                        <option value="Lavado">
+                            Lavado
+                        </option>
+
+                        <option value="Natural">
+                            Natural
+                        </option>
+
+                        <option value="Honey">
+                            Honey
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="editPesoBruto">
+                        Peso bruto (lb)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="editPesoBruto"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- QUINTALES / PESO NETO -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="editQuintales">
+                        Quintales
+                    </label>
+
+                    <input
+                        type="number"
+                        id="editQuintales"
+                        step="0.01"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="editPesoNeto">
+                        Peso neto (lb)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="editPesoNeto"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTUALIZAR -->
+
+            <div class="acciones-formulario">
+
+                <button
+                    type="submit"
+                    class="btn-actualizar"
+                >
+                    💾 Actualizar Producción
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================
+     MODAL CONFIRMAR TRASLADO A BODEGA
+====================================== -->
+
+<div
+    id="modalConfirmarBodega"
+    class="modal-traslado"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloConfirmarBodega"
+    aria-hidden="true"
+>
+    <div class="modal-traslado-contenido">
+
+        <div class="modal-traslado-encabezado">
+            <div class="modal-traslado-icono">
+                📦
+            </div>
+
+            <h3 id="tituloConfirmarBodega">
+                Enviar partida a Bodega
+            </h3>
+
+            <p>Confirmación de traslado</p>
+        </div>
+
+        <div class="modal-traslado-cuerpo">
+
+            <p class="modal-traslado-pregunta">
+                ¿Deseas trasladar esta partida
+                desde Producción hacia Bodega?
+            </p>
+
+            <div class="modal-traslado-detalles">
+
+                <div class="modal-traslado-fila">
+                    <span>Número de partida</span>
+                    <strong id="confirmarNumeroPartida">-</strong>
+                </div>
+
+                <div class="modal-traslado-fila">
+                    <span>Estado actual</span>
+                    <strong>En Producción</strong>
+                </div>
+
+                <div class="modal-traslado-fila">
+                    <span>Nuevo estado</span>
+                    <strong class="estado-destino">En Bodega</strong>
+                </div>
+
+            </div>
+
+            <p class="modal-traslado-aviso">
+                La partida dejará de aparecer entre las
+                pendientes de Producción y estará disponible
+                en Bodega para registrar su pesaje.
+            </p>
+
+            <p
+                id="errorTrasladoBodega"
+                class="modal-traslado-error"
+                role="alert"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="modal-traslado-acciones">
+
+            <button
+                type="button"
+                id="btnCancelarTraslado"
+                class="btn-cancelar-traslado"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="btnConfirmarTraslado"
+                class="btn-confirmar-traslado"
+            >
+                Confirmar traslado
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- NOTIFICACIÓN DE ÉXITO -->
+<div
+    id="notificacionTraslado"
+    class="notificacion-traslado"
+    role="status"
+    aria-live="polite"
+>
+    <span class="notificacion-icono">✓</span>
+
+    <div>
+        <strong>Traslado realizado correctamente</strong>
+        <p id="mensajeNotificacionTraslado"></p>
+    </div>
+</div>
+
+
+<script src="historial.js"></script>
+
+</body>
+
+</html>

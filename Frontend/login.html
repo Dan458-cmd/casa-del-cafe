@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Iniciar Sesión | Café Kapeu</title>
+
+    <link
+        rel="stylesheet"
+        href="login.css"
+    >
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-box">
+
+            <!-- Identidad del sistema -->
+
+            <div class="login-header">
+
+                <div class="logo-cafe">
+                    ☕
+                </div>
+
+                <h1>
+                    Café Kapeu
+                </h1>
+
+                <p class="nombre-sistema">
+                    Sistema de Gestión de Producción
+                </p>
+
+            </div>
+
+
+            <!-- Formulario -->
+
+            <div class="login-form">
+
+                <h2>
+                    Iniciar sesión
+                </h2>
+
+                <p class="login-descripcion">
+                    Ingrese sus credenciales para acceder al sistema.
+                </p>
+
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        placeholder="usuario@correo.com"
+                        autocomplete="username"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Ingrese su contraseña"
+                        autocomplete="current-password"
+                    >
+
+                </div>
+
+
+                <button
+    type="button"
+    id="btnIngresar"
+    class="btn-ingresar"
+>
+    Ingresar al sistema
+</button>
+
+
+                <p
+                    id="mensaje"
+                    class="mensaje"
+                ></p>
+
+            </div>
+
+
+            <!-- Pie -->
+
+            <div class="login-footer">
+
+                <p>
+                    Sistema de control de compras, producción,
+                    bodega y despachos.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

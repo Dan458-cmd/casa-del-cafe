@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte Diario de Despachos | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-despachos.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <section class="reporte">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="reporte-header">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte Diario de Despachos
+            </h2>
+
+            <p>
+                Consulta de las partidas despachadas
+                en la fecha seleccionada.
+            </p>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTROLES
+        ====================================== -->
+
+        <section class="panel-controles">
+
+            <div class="filtro-fecha">
+
+                <label for="fechaReporte">
+                    Fecha del reporte
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaReporte"
+                >
+
+            </div>
+
+
+            <div class="acciones">
+
+                <button
+                    type="button"
+                    id="btnGenerarReporte"
+                    class="btn-generar"
+                >
+                    📊 Generar reporte
+                </button>
+
+                <button
+                    type="button"
+                    id="btnVolverDespachos"
+                    class="btn-regresar"
+                >
+                    ← Volver a Despachos
+                </button>
+
+                <button
+                    type="button"
+                    id="btnImprimir"
+                    class="btn-imprimir"
+                >
+                    🖨️ Imprimir
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMEN
+        ====================================== -->
+
+        <section class="resumen-contenedor">
+
+            <div class="titulo-seccion">
+
+                <h3>
+                    Resumen del día
+                </h3>
+
+                <p>
+                    Totales correspondientes a los
+                    despachos de la fecha seleccionada.
+                </p>
+
+            </div>
+
+            <!--
+                reporte-despachos.js coloca aquí
+                los totales del reporte.
+            -->
+
+            <div id="resumen"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <section class="seccion-datos">
+
+            <div class="titulo-seccion">
+
+                <h3>
+                    Detalle de Despachos
+                </h3>
+
+                <p>
+                    Información de las partidas
+                    despachadas.
+                </p>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha</th>
+
+                            <th>Partida</th>
+
+                            <th>Proceso</th>
+
+                            <th>
+                                Peso recibido Bodega
+                            </th>
+
+                            <th>
+                                Sacos despachados
+                            </th>
+
+                            <th>
+                                Peso despachado
+                            </th>
+
+                            <th>Lote</th>
+
+                            <th>Bodega</th>
+
+                            <th>Dirección</th>
+
+                            <th>Estado</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tablaReporte">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PIE DEL REPORTE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script src="reporte-despachos.js"></script>
+
+</body>
+
+</html>

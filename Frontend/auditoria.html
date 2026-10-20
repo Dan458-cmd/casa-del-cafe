@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Auditoría - Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="auditoria.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ========================================
+             ENCABEZADO
+        ========================================= -->
+
+        <div class="encabezado">
+
+            <div>
+                <h1>Historial de Auditoría</h1>
+
+                <p>
+                    Registro de operaciones realizadas
+                    en el sistema.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="btn-volver"
+                onclick="history.back()"
+            >
+                Volver
+            </button>
+
+        </div>
+
+
+        <!-- ========================================
+             FILTROS
+        ========================================= -->
+
+        <div class="panel-filtros">
+
+            <div class="campo">
+
+                <label for="filtroUsuario">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    id="filtroUsuario"
+                    placeholder="Buscar usuario..."
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="filtroModulo">
+                    Módulo
+                </label>
+
+                <select id="filtroModulo">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="COMPRAS">
+                        Compras
+                    </option>
+
+                    <option value="PRODUCCION">
+                        Producción
+                    </option>
+
+                    <option value="BODEGA">
+                        Bodega
+                    </option>
+
+                    <option value="DESPACHOS">
+                        Despachos
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="filtroAccion">
+                    Acción
+                </label>
+
+                <input
+                    type="text"
+                    id="filtroAccion"
+                    placeholder="Ej. CREAR"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="filtroFecha">
+                    Fecha
+                </label>
+
+                <input
+                    type="date"
+                    id="filtroFecha"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             INFORMACIÓN
+        ========================================= -->
+
+        <div class="resumen">
+
+            <span>
+                Registros encontrados:
+            </span>
+
+            <strong id="totalRegistros">
+                0
+            </strong>
+
+        </div>
+
+
+        <!-- ========================================
+             TABLA
+        ========================================= -->
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Usuario</th>
+                        <th>Correo</th>
+                        <th>Módulo</th>
+                        <th>Acción</th>
+                        <th>Descripción</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="tablaAuditoria">
+
+                    <tr>
+                        <td
+                            colspan="6"
+                            class="mensaje-tabla"
+                        >
+                            Cargando historial...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script src="auditoria.js"></script>
+
+</body>
+
+</html>

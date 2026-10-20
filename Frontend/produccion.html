@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Registro de Producción</title>
+
+    <link
+        rel="stylesheet"
+        href="produccion.css"
+    >
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <h1>
+            Registro de Producción
+        </h1>
+
+        <h2>
+            Casa del Café
+        </h2>
+
+    </header>
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <nav
+        class="admin-nav"
+        id="adminNav"
+    >
+
+        <a href="index.html">
+            📊 Dashboard
+        </a>
+
+        <a href="compras.html">
+            ☕ Compras
+        </a>
+
+        <a
+            href="produccion.html"
+            class="activo"
+        >
+            ⚙️ Producción
+        </a>
+
+        <a href="bodega.html">
+            📦 Bodega
+        </a>
+
+        <a href="despacho.html">
+            🚚 Despachos
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================
+         FORMULARIO DE PRODUCCIÓN
+    ====================================== -->
+
+    <section class="seccion-formulario">
+
+        <div class="titulo-seccion">
+
+            <h3>
+                Datos de Producción
+            </h3>
+
+            <p>
+                Seleccione una partida enviada desde
+                Compras y registre el proceso correspondiente.
+            </p>
+
+        </div>
+
+
+        <form id="formProduccion">
+
+
+            <!-- Partida -->
+
+            <div class="campo campo-completo">
+
+                <label for="partida">
+                    Partida
+                </label>
+
+                <select
+                    id="partida"
+                    required
+                >
+
+                    <option value="">
+                        Seleccione una partida
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Fecha / Número de partida -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="fecha">
+                        Fecha
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="numeroPartida">
+                        Número de partida
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numeroPartida"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Peso bruto / Quintales -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesoBruto">
+                        Peso bruto (lb)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="pesoBruto"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="quintales">
+                        Cantidad de quintales
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quintales"
+                        step="0.01"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                    <small>
+                        1 quintal = 100 lb
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Peso neto / Proceso -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesoNeto">
+                        Peso neto (lb)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="pesoNeto"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="tipo_proceso">
+                        Tipo de proceso
+                    </label>
+
+                    <select
+                        id="tipo_proceso"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione un proceso
+                        </option>
+
+                        <option value="Lavado">
+                            Lavado
+                        </option>
+
+                        <option value="Natural">
+                            Natural
+                        </option>
+
+                        <option value="Honey">
+                            Honey
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 ACCIONES
+            ====================================== -->
+
+            <div class="acciones">
+
+                <button
+                    type="submit"
+                    id="btnGuardarProduccion"
+                    class="btn-guardar"
+                >
+                    Guardar Producción
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnHistorialProduccion"
+                    class="btn-historial"
+                >
+                    📋 Ir al historial
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnImprimirProduccion"
+                    class="btn-imprimir"
+                    disabled
+                >
+                    🖨️ Imprimir reporte
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+<!-- MODAL DE PRODUCCIÓN REGISTRADA -->
+
+<div
+    id="modalProduccionExitosa"
+    class="modal-produccion"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloModalProduccion"
+    hidden
+>
+    <div class="modal-produccion-contenido">
+
+        <div class="modal-produccion-encabezado">
+            <div class="modal-produccion-icono">✓</div>
+
+            <h3 id="tituloModalProduccion">
+                Producción registrada correctamente
+            </h3>
+
+            <p>
+                La información fue guardada exitosamente.
+            </p>
+        </div>
+
+        <div class="modal-produccion-cuerpo">
+
+            <div class="modal-produccion-dato">
+                <span>Número de partida</span>
+                <strong id="modalNumeroPartida">-</strong>
+            </div>
+
+            <div class="modal-produccion-dato">
+                <span>Tipo de proceso</span>
+                <strong id="modalTipoProceso">-</strong>
+            </div>
+
+            <p class="modal-produccion-nota">
+                La partida quedó registrada en Producción.
+                Puedes consultar sus datos en el historial.
+            </p>
+
+        </div>
+
+        <div class="modal-produccion-pie">
+            <button
+                type="button"
+                id="btnCerrarModalProduccion"
+                class="btn-modal-produccion"
+            >
+                Aceptar
+            </button>
+        </div>
+
+    </div>
+</div>
+<script src="produccion.js"></script>
+
+</body>
+
+</html>

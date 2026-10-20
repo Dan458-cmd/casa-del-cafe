@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte Diario de Compras | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-compras.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <section class="reporte">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="reporte-header">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte Diario de Compras
+            </h2>
+
+            <p id="tituloReporte"></p>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTROLES
+        ====================================== -->
+
+        <section class="panel-controles">
+
+            <div class="filtro-fecha">
+
+                <label for="fechaReporte">
+                    Fecha del reporte
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaReporte"
+                >
+
+            </div>
+
+
+            <div class="acciones">
+
+                <button
+                    type="button"
+                    id="btnGenerar"
+                    class="btn-generar"
+                >
+                    📊 Generar reporte
+                </button>
+
+                <button
+                    type="button"
+                    id="btnVolverCompras"
+                    class="btn-volver"
+                >
+                    ← Volver a Compras
+                </button>
+
+                <button
+                    type="button"
+                    id="btnImprimir"
+                    class="btn-imprimir"
+                >
+                    🖨️ Imprimir
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <section class="seccion-datos">
+
+            <div class="titulo-seccion">
+
+                <h3>
+                    Compras del día
+                </h3>
+
+                <p>
+                    Detalle de las compras registradas
+                    para la fecha seleccionada.
+                </p>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Partida</th>
+                            <th>Cliente</th>
+                            <th>Peso bruto (lb)</th>
+                            <th>Quintales</th>
+                            <th>Tara (lb)</th>
+                            <th>Peso neto (lb)</th>
+                            <th>Precio</th>
+                            <th>Total</th>
+                            <th>Tipo de pago</th>
+                            <th>Estado</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaReporte">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMEN
+        ====================================== -->
+
+        <section class="totales">
+
+            <div class="titulo-resumen">
+
+                <h3>
+                    Resumen del día
+                </h3>
+
+                <p>
+                    Totales correspondientes al reporte seleccionado.
+                </p>
+
+            </div>
+
+
+            <div class="resumen-grid">
+
+                <div class="resumen-item">
+
+                    <span class="resumen-label">
+                        Total de compras
+                    </span>
+
+                    <strong id="totalCompras">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span class="resumen-label">
+                        Total de quintales
+                    </span>
+
+                    <strong id="totalQuintales">
+                        0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span class="resumen-label">
+                        Peso bruto
+                    </span>
+
+                    <strong id="totalPesoBruto">
+                        0.00 lb
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span class="resumen-label">
+                        Total de tara
+                    </span>
+
+                    <strong id="totalTara">
+                        0.00 lb
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span class="resumen-label">
+                        Peso neto
+                    </span>
+
+                    <strong id="totalPesoNeto">
+                        0.00 lb
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item resumen-dinero">
+
+                    <span class="resumen-label">
+                        Total comprado
+                    </span>
+
+                    <strong id="totalDinero">
+                        Q0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PIE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script src="reporte-compras.js"></script>
+
+</body>
+
+</html>

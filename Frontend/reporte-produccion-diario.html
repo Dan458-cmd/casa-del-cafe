@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte Diario de Producción | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-produccion-diario.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <section class="reporte">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="reporte-header">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte Diario de Producción
+            </h2>
+
+            <p>
+                Consulte los registros de producción
+                correspondientes a una fecha específica.
+            </p>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTROLES
+        ====================================== -->
+
+        <section class="panel-controles">
+
+            <div class="filtro-fecha">
+
+                <label for="fechaReporte">
+                    Fecha del reporte
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaReporte"
+                >
+
+            </div>
+
+
+            <div class="acciones">
+
+                <button
+                    type="button"
+                    id="btnGenerar"
+                    class="btn-generar"
+                >
+                    📊 Generar reporte
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnRegresar"
+                    class="btn-regresar"
+                >
+                    ← Regresar al historial
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnImprimir"
+                    class="btn-imprimir"
+                    disabled
+                >
+                    🖨️ Imprimir
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             REPORTE GENERADO
+        ====================================== -->
+
+        <div
+            id="contenedorReporte"
+            style="display: none;"
+        >
+
+            <!-- Fecha seleccionada -->
+
+            <div class="encabezado-resultado">
+
+                <h3 id="tituloFecha"></h3>
+
+            </div>
+
+
+            <!-- =====================================
+                 TABLA
+            ====================================== -->
+
+            <section class="seccion-datos">
+
+                <div class="titulo-seccion">
+
+                    <h3>
+                        Registros de Producción
+                    </h3>
+
+                    <p>
+                        Detalle de las partidas procesadas
+                        durante la fecha seleccionada.
+                    </p>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Fecha</th>
+                                <th>Partida</th>
+                                <th>Cliente</th>
+                                <th>Proceso</th>
+                                <th>Peso bruto</th>
+                                <th>Quintales</th>
+                                <th>Peso neto</th>
+                                <th>Estado</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="tablaReporte">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 RESUMEN
+            ====================================== -->
+
+            <section class="totales">
+
+                <div class="titulo-resumen">
+
+                    <h3>
+                        Resumen del día
+                    </h3>
+
+                    <p>
+                        Totales correspondientes a la
+                        producción de la fecha seleccionada.
+                    </p>
+
+                </div>
+
+
+                <div class="resumen-grid">
+
+                    <div class="resumen-item">
+
+                        <span>
+                            Registros
+                        </span>
+
+                        <strong id="totalRegistros">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="resumen-item">
+
+                        <span>
+                            Peso bruto
+                        </span>
+
+                        <div class="valor-unidad">
+
+                            <strong id="totalPesoBruto">
+                                0.00
+                            </strong>
+
+                            <small>lb</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="resumen-item">
+
+                        <span>
+                            Quintales
+                        </span>
+
+                        <strong id="totalQuintales">
+                            0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="resumen-item">
+
+                        <span>
+                            Peso neto
+                        </span>
+
+                        <div class="valor-unidad">
+
+                            <strong id="totalPesoNeto">
+                                0.00
+                            </strong>
+
+                            <small>lb</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================
+             PIE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script src="reporte-produccion-diario.js"></script>
+
+</body>
+
+</html>

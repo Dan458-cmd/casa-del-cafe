@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        Reporte de Producción
+    </title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .reporte {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .datos {
+            margin-top: 30px;
+        }
+
+        .fila {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+
+        .etiqueta {
+            font-weight: bold;
+        }
+
+        .acciones {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        @media print {
+
+            .acciones {
+                display: none;
+            }
+
+            body {
+                margin: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="reporte">
+
+    <h1>
+        📦 Reporte de Producción
+    </h1>
+
+    <div class="datos">
+
+        <div class="fila">
+            <span class="etiqueta">
+                Fecha
+            </span>
+
+            <span id="fecha"></span>
+        </div>
+
+        <div class="fila">
+            <span class="etiqueta">
+                Número de partida
+            </span>
+
+            <span id="numeroPartida"></span>
+        </div>
+
+        <div class="fila">
+            <span class="etiqueta">
+                Tipo de proceso
+            </span>
+
+            <span id="tipoProceso"></span>
+        </div>
+
+        <div class="fila">
+            <span class="etiqueta">
+                Peso bruto
+            </span>
+
+            <span>
+                <span id="pesoBruto"></span>
+                lb
+            </span>
+        </div>
+
+        <div class="fila">
+            <span class="etiqueta">
+                Cantidad de quintales
+            </span>
+
+            <span id="quintales"></span>
+        </div>
+
+        <div class="fila">
+            <span class="etiqueta">
+                Peso neto
+            </span>
+
+            <span>
+                <span id="pesoNeto"></span>
+                lb
+            </span>
+        </div>
+
+    </div>
+
+    <div class="acciones">
+
+        <button
+            type="button"
+            id="btnRegresar"
+        >
+            ⬅ Regresar a Producción
+        </button>
+
+        <button
+            type="button"
+            id="btnImprimir"
+        >
+            🖨 Imprimir
+        </button>
+
+    </div>
+
+</div>
+
+<script src="reporte-produccion.js"></script>
+
+</body>
+
+</html>

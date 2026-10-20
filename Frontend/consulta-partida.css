@@ -1,0 +1,574 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    padding: 20px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color: #eef1ed;
+
+    color: #303630;
+}
+
+
+.contenedor-consulta {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 20px auto;
+
+    background-color: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado {
+    padding: 30px 25px;
+
+    background-color: #405f3b;
+
+    color: white;
+
+    text-align: center;
+}
+
+
+.icono-cafe {
+    margin-bottom: 8px;
+
+    font-size: 38px;
+}
+
+
+.encabezado h1 {
+    margin: 0;
+
+    font-size: 27px;
+}
+
+
+.encabezado p {
+    margin:
+        8px 0 0;
+
+    opacity: 0.85;
+}
+
+
+/* =========================================
+   FICHA
+========================================= */
+
+.ficha {
+    padding: 28px;
+}
+
+
+.partida-principal {
+    margin-bottom: 28px;
+
+    text-align: center;
+}
+
+
+.etiqueta {
+    color: #747b74;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+}
+
+
+.partida-principal h2 {
+    margin:
+        7px 0 13px;
+
+    color: #7a5b3a;
+
+    font-size: 26px;
+}
+
+
+.estado {
+    display: inline-block;
+
+    padding:
+        7px 14px;
+
+    background-color: #e5f0e2;
+
+    color: #356032;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   DATOS
+========================================= */
+
+.datos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+
+.dato {
+    padding: 15px;
+
+    background-color: #f5f7f4;
+
+    border:
+        1px solid #e1e6df;
+
+    border-radius: 9px;
+}
+
+
+.dato span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #737a72;
+
+    font-size: 12px;
+}
+
+
+.dato strong {
+    color: #303730;
+
+    font-size: 15px;
+}
+
+
+.separador {
+    height: 1px;
+
+    margin:
+        28px 0;
+
+    background-color: #e0e4de;
+}
+
+
+.ficha h3 {
+    margin:
+        0 0 18px;
+
+    color: #405f3b;
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+   BOTÓN
+========================================= */
+
+.btn-conciliacion {
+    width: 100%;
+
+    margin-top: 28px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #405f3b;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.btn-conciliacion:hover {
+    background-color: #314b2d;
+}
+
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.mensaje {
+    padding: 35px;
+
+    text-align: center;
+
+    color: #606760;
+}
+
+
+.error {
+    color: #a33636;
+}
+
+
+.oculto {
+    display: none;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding:
+        18px 20px;
+
+    background-color: #f4f6f3;
+
+    color: #777d77;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 0;
+
+        background-color: white;
+    }
+
+
+    .contenedor-consulta {
+        margin: 0;
+
+        max-width: none;
+
+        min-height: 100vh;
+
+        border-radius: 0;
+
+        box-shadow: none;
+    }
+
+
+    .encabezado {
+        padding:
+            25px 18px;
+    }
+
+
+    .ficha {
+        padding:
+            22px 18px;
+    }
+
+
+    .datos {
+        grid-template-columns: 1fr;
+    }
+
+
+    .dato {
+        padding: 13px;
+    }
+
+}
+
+/* =========================================
+   CONCILIACIÓN FÍSICA
+========================================= */
+
+.conciliacion {
+    margin-top: 10px;
+}
+
+
+.texto-ayuda {
+    margin:
+        0 0 22px;
+
+    color: #697069;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+.resumen-sistema,
+.formulario-conciliacion,
+.historial-conciliacion {
+    margin-top: 22px;
+}
+
+
+.resumen-sistema h4,
+.formulario-conciliacion h4,
+.historial-conciliacion h4 {
+    margin:
+        0 0 15px;
+
+    color: #405f3b;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.formulario-conciliacion label {
+    display: block;
+
+    margin:
+        16px 0 6px;
+
+    color: #4d554d;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.formulario-conciliacion input,
+.formulario-conciliacion textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border:
+        1px solid #ccd3ca;
+
+    border-radius: 8px;
+
+    background-color: white;
+
+    color: #303630;
+
+    font-family: inherit;
+
+    font-size: 15px;
+}
+
+
+.formulario-conciliacion input:focus,
+.formulario-conciliacion textarea:focus {
+    outline: none;
+
+    border-color: #405f3b;
+}
+
+
+.formulario-conciliacion textarea {
+    resize: vertical;
+}
+
+
+.btn-guardar-conciliacion {
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #7a5b3a;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.btn-guardar-conciliacion:hover {
+    background-color: #60472d;
+}
+
+
+.btn-guardar-conciliacion:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESULTADO
+========================================= */
+
+.resultado-conciliacion {
+    margin-top: 22px;
+
+    padding: 16px;
+
+    border-radius: 9px;
+}
+
+
+.resultado-conciliacion strong,
+.resultado-conciliacion span {
+    display: block;
+}
+
+
+.resultado-conciliacion strong {
+    margin-bottom: 6px;
+
+    font-size: 15px;
+}
+
+
+.resultado-conciliacion span {
+    font-size: 14px;
+
+    line-height: 1.4;
+}
+
+
+.resultado-ok {
+    background-color: #e5f0e2;
+
+    color: #315c2e;
+}
+
+
+.resultado-faltante {
+    background-color: #f9e4e4;
+
+    color: #8d3030;
+}
+
+
+.resultado-sobrante {
+    background-color: #fff1d5;
+
+    color: #805b13;
+}
+
+
+.resultado-error {
+    background-color: #f9e4e4;
+
+    color: #8d3030;
+}
+
+
+/* =========================================
+   HISTORIAL
+========================================= */
+
+.lista-conciliaciones {
+    color: #687068;
+
+    font-size: 13px;
+}
+
+
+.item-conciliacion {
+    margin-bottom: 12px;
+
+    padding: 14px;
+
+    border:
+        1px solid #e0e5de;
+
+    border-radius: 9px;
+
+    background-color: #f7f8f6;
+}
+
+
+.item-cabecera {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+
+.item-cabecera strong {
+    color: #405f3b;
+}
+
+
+.item-cabecera span {
+    color: #7b817b;
+
+    font-size: 11px;
+}
+
+
+.item-detalle {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 7px;
+}
+
+
+/* =========================================
+   CELULAR - CONCILIACIÓN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .item-detalle {
+        grid-template-columns: 1fr;
+    }
+
+
+    .item-cabecera {
+        flex-direction: column;
+    }
+
+}

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Compras</title>
+
+    <link rel="stylesheet" href="compras.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado">
+            <h1>Registro de Compras</h1>
+            <h2>Casa del Café</h2>
+        </header>
+
+        <nav class="admin-nav" id="adminNav">
+
+    <a href="index.html">
+        📊 Dashboard
+    </a>
+
+    <a href="compras.html" class="activo">
+        ☕ Compras
+    </a>
+
+    <a href="produccion.html">
+        ⚙️ Producción
+    </a>
+
+    <a href="bodega.html">
+        📦 Bodega
+    </a>
+
+    <a href="despacho.html">
+        🚚 Despachos
+    </a>
+
+</nav>
+
+
+        <form id="formCompra">
+
+            <!-- =========================================
+                 FECHA Y NÚMERO DE REGISTRO
+            ========================================== -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="fecha">
+                        Fecha
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="numero_partida">
+                        No. Registro
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numero_partida"
+                        name="numero_partida"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 CLIENTE
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="cliente">
+                    Cliente
+                </label>
+
+                <input
+                    type="text"
+                    id="cliente"
+                    name="cliente"
+                    placeholder="Nombre del cliente"
+                    required
+                >
+
+            </div>
+
+
+            <!-- =========================================
+                 PESO BRUTO
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="peso_bruto">
+                    Peso bruto (lb)
+                </label>
+
+                <input
+                    type="number"
+                    id="peso_bruto"
+                    name="peso_bruto"
+                    step="0.01"
+                    min="0"
+                    placeholder="Ingrese el peso bruto en libras"
+                    required
+                >
+
+            </div>
+
+
+            <!-- =========================================
+                 CANTIDAD DE QUINTALES
+                 SE CALCULA AUTOMÁTICAMENTE
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="quintales">
+                    Cantidad de quintales
+                </label>
+
+                <input
+                    type="number"
+                    id="quintales"
+                    name="quintales"
+                    readonly
+                    placeholder="Automático"
+                >
+
+                <small>
+                    1 quintal = 100 lb
+                </small>
+
+            </div>
+
+
+            <!-- =========================================
+                 SACOS
+                 SE GUARDA PARA EL BACKEND
+                 PERO NO LO INGRESA EL USUARIO
+            ========================================== -->
+
+            <input
+                type="hidden"
+                id="sacos"
+                name="sacos"
+            >
+
+
+            <!-- =========================================
+                 TARA
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="tara">
+                    Tara (lb)
+                </label>
+
+                <input
+                    type="number"
+                    id="tara"
+                    name="tara"
+                    readonly
+                    placeholder="Automático"
+                >
+
+                <small>
+                    1 lb de tara por cada quintal
+                </small>
+
+            </div>
+
+
+            <!-- =========================================
+                 PESO NETO
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="peso_neto">
+                    Peso neto (lb)
+                </label>
+
+                <input
+                    type="number"
+                    id="peso_neto"
+                    name="peso_neto"
+                    readonly
+                    placeholder="Automático"
+                >
+
+                <small>
+                    Peso bruto - tara
+                </small>
+
+            </div>
+
+
+            <!-- =========================================
+                 PRECIO POR QUINTAL
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="precio">
+                    Precio por quintal
+                </label>
+
+                <div class="campo-moneda">
+
+                    <span>Q</span>
+
+                    <input
+                        type="number"
+                        id="precio"
+                        name="precio"
+                        value="300"
+                        readonly
+                    >
+
+                </div>
+
+                <small>
+                    Precio establecido: Q300.00 por quintal
+                </small>
+
+            </div>
+
+
+            <!-- =========================================
+                 PAGO TOTAL
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="total">
+                    Pago total
+                </label>
+
+                <div class="campo-moneda">
+
+                    <span>Q</span>
+
+                    <input
+                        type="number"
+                        id="total"
+                        name="total"
+                        readonly
+                        placeholder="Automático"
+                    >
+
+                </div>
+
+                <small>
+                    Se calcula según el peso neto
+                </small>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 TIPO DE PAGO
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="tipo_pago">
+                    Tipo de pago
+                </label>
+
+                <select
+                    id="tipo_pago"
+                    name="tipo_pago"
+                    required
+                >
+
+                    <option value="">
+                        Seleccione
+                    </option>
+
+                    <option value="Efectivo">
+                        Efectivo
+                    </option>
+
+                    <option value="Transferencia">
+                        Transferencia
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================================
+                 DATOS DE TRANSFERENCIA
+            ========================================== -->
+
+            <div
+                id="datosTransferencia"
+                class="datos-transferencia"
+                style="display: none;"
+            >
+
+                <h3>Datos de la transferencia</h3>
+
+
+                <!-- Banco -->
+                <div class="campo">
+
+                    <label for="banco">
+                        Banco
+                    </label>
+
+                    <input
+                        type="text"
+                        id="banco"
+                        name="banco"
+                        placeholder="Nombre del banco"
+                    >
+
+                </div>
+
+
+                <!-- Número de cuenta -->
+                <div class="campo">
+
+                    <label for="numero_cuenta">
+                        Número de cuenta
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numero_cuenta"
+                        name="numero_cuenta"
+                        placeholder="Número de cuenta"
+                    >
+
+                </div>
+
+
+                <!-- Tipo de cuenta -->
+                <div class="campo">
+
+                    <label for="tipo_cuenta">
+                        Tipo de cuenta
+                    </label>
+
+                    <select
+                        id="tipo_cuenta"
+                        name="tipo_cuenta"
+                    >
+
+                        <option value="">
+                            Seleccione
+                        </option>
+
+                        <option value="Ahorro">
+                            Ahorro
+                        </option>
+
+                        <option value="Monetaria">
+                            Monetaria
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Cliente de la transferencia -->
+                <div class="campo">
+
+                    <label for="nombre_transferencia">
+                        Cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre_transferencia"
+                        name="nombre_transferencia"
+                        placeholder="Nombre del cliente"
+                    >
+
+                </div>
+
+
+                <!-- Fecha del pago -->
+                <div class="campo">
+
+                    <label for="fecha_pago">
+                        Fecha del pago
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha_pago"
+                        name="fecha_pago"
+                    >
+
+                </div>
+
+
+                <!-- Total de transferencia -->
+                <div class="campo">
+
+                    <label for="total_transferencia">
+                        Pago total
+                    </label>
+
+                    <div class="campo-moneda">
+
+                        <span>Q</span>
+
+                        <input
+                            type="number"
+                            id="total_transferencia"
+                            name="total_transferencia"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="acciones-compra">
+
+    <button
+        type="submit"
+        id="btnRegistrar"
+        class="btn btn-registrar"
+    >
+        Registrar compra
+    </button>
+
+
+    <button
+        type="button"
+        id="btnEnviarProduccion"
+        class="btn btn-produccion"
+        disabled
+    >
+        Enviar a Producción
+    </button>
+
+
+    <button
+        type="button"
+        id="btnGenerarReporte"
+        class="btn btn-reporte"
+        disabled
+    >
+        Generar reporte
+    </button>
+
+   <button
+    type="button"
+    id="btnVerComprasDia"
+    class="btn btn-compras-dia"
+>
+    Ver compras del día
+</button>
+
+    <button
+        type="button"
+        id="btnImprimir"
+        class="btn btn-imprimir"
+        disabled
+    >
+        Imprimir
+    </button>
+
+</div>
+
+
+
+            <!-- =========================================
+                 BOTÓN
+            ========================================== -->
+
+           
+
+        </form>
+
+        <section class="compras-pendientes">
+
+    <h2>Compras pendientes de enviar a Producción</h2>
+
+    <button
+        type="button"
+        id="btnCargarPendientes"
+    >
+        Actualizar pendientes
+    </button>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Partida</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Peso bruto</th>
+                    <th>Peso neto</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaPendientes">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    </div>
+
+    <!-- MODAL CONFIRMAR TRASLADO -->
+
+<div
+    id="modalTrasladoCompra"
+    class="modal-traslado-compra"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloTrasladoCompra"
+    hidden
+>
+    <div class="modal-traslado-contenido">
+
+        <div class="modal-traslado-encabezado">
+            <div class="modal-traslado-icono">→</div>
+
+            <h3 id="tituloTrasladoCompra">
+                Enviar partida a Producción
+            </h3>
+
+            <p>Confirma el traslado de la siguiente partida.</p>
+        </div>
+
+        <div class="modal-traslado-cuerpo">
+
+            <div class="modal-traslado-dato">
+                <span>Número de partida</span>
+                <strong id="trasladoNumeroPartida">-</strong>
+            </div>
+
+            <div class="modal-traslado-dato">
+                <span>Estado actual</span>
+                <strong>Comprado</strong>
+            </div>
+
+            <div class="modal-traslado-dato">
+                <span>Nuevo estado</span>
+                <strong>En Producción</strong>
+            </div>
+
+            <p class="modal-traslado-nota">
+                La partida quedará disponible para registrar
+                su proceso de producción.
+            </p>
+
+            <p
+                id="errorTrasladoCompra"
+                class="modal-traslado-error"
+                role="alert"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="modal-traslado-pie">
+
+            <button
+                type="button"
+                id="btnCancelarTrasladoCompra"
+                class="btn-cancelar-traslado"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="btnConfirmarTrasladoCompra"
+                class="btn-confirmar-traslado"
+            >
+                Confirmar traslado
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- NOTIFICACIÓN DE TRASLADO EXITOSO -->
+
+<div
+    id="notificacionCompraProduccion"
+    class="notificacion-compra"
+    role="status"
+    aria-live="polite"
+>
+    <span class="notificacion-compra-icono">✓</span>
+
+    <div>
+        <strong>Traslado realizado correctamente</strong>
+        <p id="mensajeNotificacionCompra"></p>
+    </div>
+</div>
+
+<!-- ========================================
+     MODAL COMPRA REGISTRADA
+======================================== -->
+
+<div
+    id="modalCompraExitosa"
+    class="modal-compra-exitosa"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloCompraExitosa"
+    hidden
+>
+    <div class="modal-compra-contenido">
+
+        <div class="modal-compra-encabezado">
+
+            <div class="modal-compra-icono">
+                ✓
+            </div>
+
+            <h3 id="tituloCompraExitosa">
+                Compra registrada correctamente
+            </h3>
+
+            <p>
+                La información fue guardada exitosamente.
+            </p>
+
+        </div>
+
+        <div class="modal-compra-cuerpo">
+
+            <div class="modal-compra-dato">
+                <span>Número de partida</span>
+                <strong id="compraExitosaNumero">-</strong>
+            </div>
+
+            <div class="modal-compra-dato">
+                <span>Peso neto</span>
+                <strong id="compraExitosaPeso">-</strong>
+            </div>
+
+            <div class="modal-compra-dato">
+                <span>Total pagado</span>
+                <strong id="compraExitosaTotal">-</strong>
+            </div>
+
+            <div class="modal-compra-dato">
+                <span>Tipo de pago</span>
+                <strong id="compraExitosaPago">-</strong>
+            </div>
+
+            <p class="modal-compra-nota">
+                La partida está disponible para enviarse
+                a Producción.
+            </p>
+
+        </div>
+
+        <div class="modal-compra-pie">
+
+            <button
+                type="button"
+                id="btnCerrarCompraExitosa"
+                class="btn-cerrar-compra"
+            >
+                Aceptar
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+    <script src="compras.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte de Compra | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-compra.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <!-- =====================================
+         REPORTE
+    ====================================== -->
+
+    <section class="reporte">
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte de Compra
+            </h2>
+
+            <p>
+                Comprobante de registro de compra de café
+            </p>
+
+        </header>
+
+
+        <!-- =====================================
+             INFORMACIÓN DE LA COMPRA
+        ====================================== -->
+
+        <div class="titulo-seccion">
+            Información de la compra
+        </div>
+
+
+        <table class="datos">
+
+            <tbody>
+
+                <tr>
+                    <td>No. Registro</td>
+                    <td id="numero"></td>
+                </tr>
+
+                <tr>
+                    <td>Fecha</td>
+                    <td id="fecha"></td>
+                </tr>
+
+                <tr>
+                    <td>Cliente</td>
+                    <td id="cliente"></td>
+                </tr>
+
+                <tr>
+                    <td>Peso bruto</td>
+                    <td id="pesoBruto"></td>
+                </tr>
+
+                <tr>
+                    <td>Quintales brutos</td>
+                    <td id="quintales"></td>
+                </tr>
+
+                <tr>
+                    <td>Tara</td>
+                    <td id="tara"></td>
+                </tr>
+
+                <tr>
+                    <td>Peso neto</td>
+                    <td id="pesoNeto"></td>
+                </tr>
+
+                <tr>
+                    <td>Quintales netos</td>
+                    <td id="quintalesNetos"></td>
+                </tr>
+
+                <tr>
+                    <td>Precio por quintal</td>
+                    <td id="precio"></td>
+                </tr>
+
+                <tr>
+                    <td>Tipo de pago</td>
+                    <td id="tipoPago"></td>
+                </tr>
+
+
+                <!-- =====================================
+                     TRANSFERENCIA
+                ====================================== -->
+
+                <tr
+                    id="tituloTransferencia"
+                    class="titulo-transferencia"
+                    style="display: none;"
+                >
+                    <td colspan="2">
+                        Datos de la transferencia
+                    </td>
+                </tr>
+
+
+                <tr
+                    class="filaTransferencia"
+                    style="display: none;"
+                >
+                    <td>Banco</td>
+                    <td id="reporteBanco"></td>
+                </tr>
+
+
+                <tr
+                    class="filaTransferencia"
+                    style="display: none;"
+                >
+                    <td>Número de cuenta</td>
+                    <td id="reporteNumeroCuenta"></td>
+                </tr>
+
+
+                <tr
+                    class="filaTransferencia"
+                    style="display: none;"
+                >
+                    <td>Tipo de cuenta</td>
+                    <td id="reporteTipoCuenta"></td>
+                </tr>
+
+
+                <tr
+                    class="filaTransferencia"
+                    style="display: none;"
+                >
+                    <td>Nombre de transferencia</td>
+                    <td id="reporteNombreTransferencia"></td>
+                </tr>
+
+
+                <tr
+                    class="filaTransferencia"
+                    style="display: none;"
+                >
+                    <td>Fecha de pago</td>
+                    <td id="reporteFechaPago"></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- =====================================
+             TOTAL
+        ====================================== -->
+
+        <div
+            class="total"
+            id="total"
+        ></div>
+
+
+        <!-- =====================================
+             PIE DEL REPORTE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+
+    <!-- =====================================
+         ACCIONES
+    ====================================== -->
+
+    <div class="acciones">
+
+        <button
+            type="button"
+            class="btn-imprimir"
+            onclick="window.print()"
+        >
+            🖨️ Imprimir
+        </button>
+
+        <button
+            type="button"
+            class="btn-cerrar"
+            onclick="window.close()"
+        >
+            ← Cerrar
+        </button>
+
+    </div>
+
+</main>
+
+
+<script src="reporte-compra.js"></script>
+
+</body>
+
+</html>

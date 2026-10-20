@@ -1,0 +1,1076 @@
+/* =========================================
+   ESTILO GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef1ed;
+    color: #2f332f;
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.contenedor {
+    width: 92%;
+    max-width: 1100px;
+
+    margin: 35px auto;
+
+    background-color: white;
+
+    padding: 35px;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 2px solid #e3e7e2;
+}
+
+.encabezado h1 {
+    margin: 0;
+
+    color: #3e5f38;
+
+    font-size: 30px;
+}
+
+.encabezado h2 {
+    margin-top: 8px;
+
+    color: #7a5b3a;
+
+    font-size: 20px;
+
+    font-weight: 500;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 35px;
+    padding: 10px;
+
+    background-color: #f3f5f1;
+
+    border: 1px solid #dfe4dc;
+    border-radius: 10px;
+}
+
+.admin-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    color: #4b5549;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 7px;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        transform 0.15s;
+}
+
+.admin-nav a:hover {
+    background-color: #e4eae1;
+    color: #365732;
+
+    transform: translateY(-1px);
+}
+
+.admin-nav a.activo {
+    background-color: #405f3b;
+    color: white;
+}
+
+/* =========================================
+   FORMULARIO PRINCIPAL
+========================================= */
+
+#formCompra {
+    padding: 28px;
+
+    background-color: #fafbf9;
+
+    border: 1px solid #e1e5df;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   FILAS
+========================================= */
+
+.fila {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.campo {
+    display: flex;
+
+    flex-direction: column;
+
+    margin-bottom: 20px;
+}
+
+.campo label {
+    margin-bottom: 7px;
+
+    font-weight: 600;
+
+    color: #414741;
+}
+
+
+/* =========================================
+   INPUTS Y SELECTS
+========================================= */
+
+.campo input,
+.campo select {
+
+    width: 100%;
+
+    min-height: 45px;
+
+    padding: 11px 12px;
+
+    border: 1px solid #ccd3cb;
+
+    border-radius: 7px;
+
+    background-color: white;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+
+.campo input:focus,
+.campo select:focus {
+
+    outline: none;
+
+    border-color: #4d7c45;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(77, 124, 69, 0.12);
+}
+
+
+.campo input[readonly] {
+
+    background-color: #f2f4f1;
+
+    color: #515851;
+
+    cursor: default;
+}
+
+
+/* =========================================
+   TEXTOS AUXILIARES
+========================================= */
+
+.campo small {
+
+    margin-top: 6px;
+
+    color: #767c76;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CAMPOS CON MONEDA
+========================================= */
+
+.campo-moneda {
+
+    display: flex;
+
+    align-items: stretch;
+}
+
+.campo-moneda span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 45px;
+
+    padding: 0 10px;
+
+    background-color: #ecefea;
+
+    border:
+        1px solid #ccd3cb;
+
+    border-right: none;
+
+    border-radius:
+        7px 0 0 7px;
+
+    font-weight: bold;
+
+    color: #45623f;
+}
+
+.campo-moneda input {
+
+    border-radius:
+        0 7px 7px 0;
+}
+
+
+/* =========================================
+   BOTONES DE COMPRA
+========================================= */
+
+.acciones-compra {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 10px;
+
+    margin:
+        15px 0 30px;
+}
+
+
+button {
+
+    border: none;
+
+    border-radius: 7px;
+
+    padding: 12px 16px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        opacity 0.15s,
+        background-color 0.2s;
+}
+
+
+button:hover:not(:disabled) {
+
+    transform:
+        translateY(-1px);
+}
+
+
+button:disabled {
+
+    opacity: 0.48;
+
+    cursor: not-allowed;
+}
+
+
+/* Registrar */
+
+.btn-registrar {
+
+    background-color: #3f7040;
+
+    color: white;
+}
+
+.btn-registrar:hover {
+
+    background-color: #315b32;
+}
+
+
+/* Producción */
+
+.btn-produccion {
+
+    background-color: #846333;
+
+    color: white;
+}
+
+.btn-produccion:hover {
+
+    background-color: #6d5129;
+}
+
+
+/* Reporte */
+
+.btn-reporte {
+
+    background-color: #4a6572;
+
+    color: white;
+}
+
+.btn-reporte:hover {
+
+    background-color: #394f59;
+}
+
+
+/* Imprimir */
+
+.btn-imprimir {
+
+    background-color: #555c63;
+
+    color: white;
+}
+
+.btn-imprimir:hover {
+
+    background-color: #42474c;
+}
+
+
+/* Ver compras del día */
+
+.btn-compras-dia  {
+
+    background-color: #6b563d;
+
+    color: white;
+}
+
+#btnVerComprasDia:hover {
+
+    background-color: #594733;
+}
+
+
+/* =========================================
+   TIPO DE PAGO
+========================================= */
+
+#tipo_pago {
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   TRANSFERENCIA
+========================================= */
+
+.datos-transferencia {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background-color: #f7f8f5;
+
+    border:
+        1px solid #dfe4dc;
+
+    border-left:
+        5px solid #527849;
+
+    border-radius: 9px;
+}
+
+
+.datos-transferencia h3 {
+
+    margin:
+        0 0 22px;
+
+    color: #45643f;
+
+    font-size: 19px;
+}
+
+
+/* =========================================
+   PENDIENTES
+========================================= */
+
+.compras-pendientes {
+
+    margin-top: 45px;
+
+    padding-top: 30px;
+
+    border-top:
+        2px solid #e2e6e0;
+}
+
+
+.compras-pendientes h2 {
+
+    margin-top: 0;
+
+    color: #3d5e38;
+
+    font-size: 22px;
+}
+
+
+/* =========================================
+   BOTÓN ACTUALIZAR PENDIENTES
+========================================= */
+
+#btnCargarPendientes {
+
+    width: auto;
+
+    margin-bottom: 18px;
+
+    background-color: #5b6657;
+
+    color: white;
+}
+
+#btnCargarPendientes:hover {
+
+    background-color: #474f44;
+}
+
+
+/* =========================================
+   TABLA
+========================================= */
+
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 8px;
+
+    border:
+        1px solid #dfe3dc;
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: white;
+
+    min-width: 850px;
+}
+
+
+thead {
+
+    background-color: #405f3b;
+
+    color: white;
+}
+
+
+th,
+td {
+
+    padding: 12px 10px;
+
+    border-bottom:
+        1px solid #e2e5e0;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+
+th {
+
+    font-weight: 600;
+}
+
+
+tbody tr:nth-child(even) {
+
+    background-color: #f8f9f7;
+}
+
+
+tbody tr:hover {
+
+    background-color: #f0f4ee;
+}
+
+
+/* =========================================
+   BOTONES DENTRO DE TABLA
+========================================= */
+
+table button {
+
+    padding: 8px 12px;
+
+    margin: 0;
+
+    background-color: #7a5b36;
+
+    color: white;
+
+    font-size: 13px;
+}
+
+/* Reporte individual */
+
+table .btn-reporte-pendiente {
+    background-color: #4a6572;
+    color: white;
+}
+
+table .btn-reporte-pendiente:hover {
+    background-color: #394f59;
+}
+
+
+/* Enviar pendiente a Producción */
+
+table .btn-enviar-pendiente {
+    background-color: #7a5b36;
+    color: white;
+}
+
+table .btn-enviar-pendiente:hover {
+    background-color: #61472a;
+}
+
+table button:hover {
+
+    background-color: #61472a;
+}
+
+.compras-pendientes h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color: #3d5e38;
+
+    font-size: 22px;
+}
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .acciones-compra {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .admin-nav {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.admin-nav a {
+    width: 100%;
+}
+
+#formCompra {
+    padding: 18px;
+}
+
+}
+
+
+@media (max-width: 700px) {
+
+    .contenedor {
+
+        width: 95%;
+
+        margin: 20px auto;
+
+        padding: 22px;
+    }
+
+
+    .fila {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .acciones-compra {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .encabezado h1 {
+
+        font-size: 25px;
+    }
+
+
+    .encabezado h2 {
+
+        font-size: 18px;
+    }
+
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tbody td {
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: background-color 0.15s;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+/* =========================================
+   MODAL COMPRAS → PRODUCCIÓN
+========================================= */
+
+.modal-traslado-compra[hidden],
+.modal-traslado-error[hidden] {
+    display: none !important;
+}
+
+.modal-traslado-compra {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-traslado-contenido {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+
+    background: white;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+}
+
+.modal-traslado-encabezado {
+    padding: 28px 25px 24px;
+    background: #f4f0e8;
+    text-align: center;
+}
+
+.modal-traslado-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+    background: #846333;
+    color: white;
+    font-size: 30px;
+}
+
+.modal-traslado-encabezado h3 {
+    margin: 0 0 10px;
+    color: #654b2c;
+    font-size: 21px;
+}
+
+.modal-traslado-encabezado p {
+    margin: 0;
+    color: #74634f;
+    font-size: 14px;
+}
+
+.modal-traslado-cuerpo {
+    padding: 25px;
+}
+
+.modal-traslado-dato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: #f5f7f3;
+    border: 1px solid #e0e7dd;
+    border-radius: 9px;
+}
+
+.modal-traslado-dato span {
+    color: #626d62;
+    font-size: 14px;
+}
+
+.modal-traslado-dato strong {
+    color: #315b32;
+    font-size: 15px;
+    text-align: right;
+}
+
+.modal-traslado-nota {
+    margin: 18px 0 0;
+    color: #6c756c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.modal-traslado-error {
+    margin: 16px 0 0;
+    padding: 12px;
+
+    background: #fff0ef;
+    border: 1px solid #e8b9b5;
+    border-radius: 7px;
+
+    color: #a32f28;
+    font-size: 13px;
+}
+
+.modal-traslado-pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 16px 25px;
+    border-top: 1px solid #e5e9e3;
+}
+
+.btn-cancelar-traslado {
+    background: #e9ece8;
+    color: #3f4a3d;
+}
+
+.btn-confirmar-traslado {
+    background: #846333;
+    color: white;
+}
+
+.btn-confirmar-traslado:hover:not(:disabled) {
+    background: #6d5129;
+}
+
+@media (max-width: 500px) {
+    .modal-traslado-dato {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-traslado-pie {
+        flex-direction: column;
+    }
+
+    .modal-traslado-pie button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   NOTIFICACIÓN DE ÉXITO
+========================================= */
+
+.notificacion-compra {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: min(400px, calc(100vw - 32px));
+    padding: 17px 20px;
+
+    background: #f0f7ef;
+    border: 1px solid #bcd8b7;
+    border-left: 5px solid #3f7040;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s,
+        visibility 0.25s,
+        transform 0.25s;
+}
+
+.notificacion-compra.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notificacion-compra-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+
+    background: #3f7040;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.notificacion-compra strong {
+    display: block;
+    color: #315b32;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.notificacion-compra p {
+    margin: 0;
+    color: #4e604b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   MODAL COMPRA REGISTRADA CORRECTAMENTE
+========================================= */
+
+.modal-compra-exitosa[hidden] {
+    display: none !important;
+}
+
+.modal-compra-exitosa {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-compra-contenido {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 40px);
+
+    overflow-y: auto;
+
+    background-color: white;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+}
+
+.modal-compra-encabezado {
+    padding: 30px 25px 25px;
+
+    background-color: #edf5eb;
+    text-align: center;
+}
+
+.modal-compra-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin: 0 auto 15px;
+
+    background-color: #3f7040;
+    color: white;
+
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.modal-compra-encabezado h3 {
+    margin: 0 0 10px;
+
+    color: #315b32;
+    font-size: 21px;
+}
+
+.modal-compra-encabezado p {
+    margin: 0;
+
+    color: #637063;
+    font-size: 14px;
+}
+
+.modal-compra-cuerpo {
+    padding: 25px;
+}
+
+.modal-compra-dato {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+    margin-bottom: 12px;
+
+    background-color: #f5f7f3;
+    border: 1px solid #e0e7dd;
+    border-radius: 9px;
+}
+
+.modal-compra-dato span {
+    color: #626d62;
+    font-size: 14px;
+}
+
+.modal-compra-dato strong {
+    color: #315b32;
+    font-size: 15px;
+    text-align: right;
+}
+
+.modal-compra-nota {
+    margin: 20px 0 0;
+
+    color: #6c756c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.modal-compra-pie {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 15px 25px;
+
+    border-top: 1px solid #e5e9e3;
+}
+
+.btn-cerrar-compra {
+    min-width: 110px;
+
+    background-color: #3f7040;
+    color: white;
+}
+
+.btn-cerrar-compra:hover {
+    background-color: #315b32;
+}
+
+@media (max-width: 500px) {
+    .modal-compra-dato {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-compra-dato strong {
+        text-align: left;
+    }
+
+    .btn-cerrar-compra {
+        width: 100%;
+    }
+}

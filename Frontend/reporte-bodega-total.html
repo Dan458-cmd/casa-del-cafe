@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte Total de Bodega | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-bodega-total.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <section class="reporte">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="reporte-header">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte Total de Bodega
+            </h2>
+
+            <p>
+                Consolidado general de las partidas
+                registradas en Bodega.
+            </p>
+
+        </header>
+
+
+        <!-- =====================================
+             ACCIONES
+        ====================================== -->
+
+        <div class="acciones">
+
+            <button
+                type="button"
+                id="btnRegresar"
+                class="btn-regresar"
+            >
+                ← Regresar a Bodega
+            </button>
+
+            <button
+                type="button"
+                id="btnImprimir"
+                class="btn-imprimir"
+            >
+                🖨️ Imprimir
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             DETALLE
+        ====================================== -->
+
+        <section class="seccion-datos">
+
+            <div class="titulo-seccion">
+
+                <h3>
+                    Registros generales de Bodega
+                </h3>
+
+                <p>
+                    Detalle acumulado de pesaje, merma,
+                    sacos y saldos de las partidas.
+                </p>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha</th>
+                            <th>Partida</th>
+                            <th>Cliente</th>
+                            <th>Proceso</th>
+
+                            <th>
+                                Peso entrada Producción
+                            </th>
+
+                            <th>
+                                Peso esperado
+                            </th>
+
+                            <th>
+                                Peso recibido
+                            </th>
+
+                            <th>Merma</th>
+
+                            <th>Quintales</th>
+
+                            <th>Sacos</th>
+
+                            <th>
+                                Saldo anterior
+                            </th>
+
+                            <th>
+                                Saldo utilizado
+                            </th>
+
+                            <th>
+                                Saldo generado
+                            </th>
+
+                            <th>Lote</th>
+
+                            <th>Bodega</th>
+
+                            <th>Humedad</th>
+
+                            <th>Estado</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tablaReporte">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMEN
+        ====================================== -->
+
+        <section class="totales">
+
+            <div class="titulo-resumen">
+
+                <h3>
+                    Resumen general
+                </h3>
+
+                <p>
+                    Totales acumulados de los registros
+                    almacenados en Bodega.
+                </p>
+
+            </div>
+
+
+            <div class="resumen-grid">
+
+                <div class="resumen-item">
+
+                    <span>
+                        Total de partidas
+                    </span>
+
+                    <strong id="totalPartidas">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Total de sacos
+                    </span>
+
+                    <strong id="totalSacos">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso entrada Producción
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalEntrada">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso esperado en Bodega
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalEsperado">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso recibido en Bodega
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalRecibido">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item resumen-merma">
+
+                    <span>
+                        Merma total
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalMerma">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Quintales recibidos
+                    </span>
+
+                    <strong id="totalQuintales">
+                        0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PIE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script src="reporte-bodega-total.js"></script>
+
+</body>
+
+</html>

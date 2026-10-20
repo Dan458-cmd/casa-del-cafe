@@ -1,0 +1,479 @@
+/* =========================================
+   GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color: #eef1ed;
+
+    color: #2f332f;
+}
+
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.contenedor {
+    width: 94%;
+    max-width: 1350px;
+
+    margin: 35px auto;
+
+    padding: 35px;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 18px
+        rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado {
+    text-align: center;
+
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+
+    border-bottom:
+        2px solid #e3e7e2;
+}
+
+.encabezado h1 {
+    margin: 0;
+
+    color: #3e5f38;
+
+    font-size: 30px;
+}
+
+.encabezado h2 {
+    margin-top: 8px;
+
+    color: #7a5b3a;
+
+    font-size: 20px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.admin-nav {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 35px;
+
+    padding: 10px;
+
+    background-color: #f3f5f1;
+
+    border:
+        1px solid #dfe4dc;
+
+    border-radius: 10px;
+}
+
+.admin-nav a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    color: #4b5549;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    border-radius: 7px;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        transform 0.15s;
+}
+
+.admin-nav a:hover {
+    background-color: #e4eae1;
+
+    color: #365732;
+
+    transform: translateY(-1px);
+}
+
+.admin-nav a.activo {
+    background-color: #405f3b;
+
+    color: white;
+}
+
+
+/* =========================================
+   SECCIÓN
+========================================= */
+
+.seccion {
+    padding: 28px;
+
+    background-color: #fafbf9;
+
+    border:
+        1px solid #e1e5df;
+
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+.titulo-seccion {
+    margin-bottom: 24px;
+
+    padding-bottom: 16px;
+
+    border-bottom:
+        1px solid #e1e5df;
+}
+
+.titulo-seccion h3 {
+    margin:
+        0 0 7px;
+
+    color: #3d5e38;
+
+    font-size: 21px;
+}
+
+.titulo-seccion p {
+    margin: 0;
+
+    color: #727972;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+button {
+    border: none;
+
+    border-radius: 7px;
+
+    padding: 11px 16px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        background-color 0.2s,
+        opacity 0.15s;
+}
+
+button:hover:not(:disabled) {
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================
+   REPORTE
+========================================= */
+
+.acciones-reportes {
+    margin-bottom: 22px;
+}
+
+.btn-reporte {
+    background-color: #4a6572;
+
+    color: white;
+}
+
+.btn-reporte:hover {
+    background-color: #394f59;
+}
+
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.buscador-despachos {
+    margin-bottom: 24px;
+
+    padding: 18px;
+
+    background-color: #f2f5f0;
+
+    border:
+        1px solid #dce3d9;
+
+    border-radius: 9px;
+}
+
+.buscador-despachos label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #414741;
+
+    font-weight: 600;
+}
+
+.buscador-controles {
+    display: flex;
+
+    gap: 10px;
+}
+
+.buscador-controles input {
+    flex: 1;
+
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border:
+        1px solid #ccd3cb;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.buscador-controles input:focus {
+    outline: none;
+
+    border-color: #4d7c45;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(77, 124, 69, 0.12);
+}
+
+.btn-limpiar {
+    min-width: 100px;
+
+    background-color: #5b6657;
+
+    color: white;
+}
+
+.btn-limpiar:hover {
+    background-color: #474f44;
+}
+
+
+/* =========================================
+   TABLA
+========================================= */
+
+.tabla-contenedor {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border:
+        1px solid #dfe3dc;
+
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+
+    min-width: 1150px;
+
+    border-collapse: collapse;
+
+    background-color: white;
+
+    white-space: nowrap;
+}
+
+thead {
+    background-color: #405f3b;
+
+    color: white;
+}
+
+th,
+td {
+    padding: 12px 10px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    border-bottom:
+        1px solid #e2e5e0;
+
+    font-size: 13px;
+}
+
+th {
+    min-width: 85px;
+
+    white-space: normal;
+
+    font-weight: 600;
+}
+
+tbody tr {
+    transition:
+        background-color 0.15s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9f7;
+}
+
+tbody tr:hover {
+    background-color: #f0f4ee;
+}
+
+
+/* ID */
+
+th:nth-child(1),
+td:nth-child(1) {
+    min-width: 55px;
+}
+
+
+/* Fecha */
+
+th:nth-child(2),
+td:nth-child(2) {
+    min-width: 105px;
+}
+
+
+/* Partida */
+
+th:nth-child(3),
+td:nth-child(3) {
+    min-width: 120px;
+}
+
+
+/* Dirección */
+
+th:nth-child(10),
+td:nth-child(10) {
+    min-width: 180px;
+
+    white-space: normal;
+
+    text-align: left;
+}
+
+
+/* =========================================
+   ESTADO
+========================================= */
+
+td:last-child {
+    font-weight: 600;
+
+    color: #3f7040;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .contenedor {
+        width: 96%;
+
+        margin: 20px auto;
+
+        padding: 20px;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .admin-nav a {
+        width: 100%;
+    }
+
+    .seccion {
+        padding: 18px;
+    }
+
+    .buscador-controles {
+        flex-direction: column;
+    }
+
+    .btn-limpiar {
+        width: 100%;
+    }
+
+    .btn-reporte {
+        width: 100%;
+    }
+
+    .encabezado h1 {
+        font-size: 25px;
+    }
+
+    .encabezado h2 {
+        font-size: 18px;
+    }
+
+}

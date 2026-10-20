@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Historial de Sesiones | Café Kapeu
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="sesiones.css"
+    >
+
+</head>
+
+<body>
+
+    <main class="sesiones-container">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="sesiones-header">
+
+            <div>
+                <h1>
+                    🕐 Historial de Sesiones
+                </h1>
+
+                <p>
+                    Registro de accesos al sistema.
+                </p>
+            </div>
+
+
+            <a
+                href="index.html"
+                class="btn-volver"
+            >
+                Volver
+            </a>
+
+        </header>
+
+
+        <!-- =====================================
+             FILTROS
+        ====================================== -->
+
+        <section class="filtros">
+
+            <div class="campo">
+
+                <label for="filtroUsuario">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    id="filtroUsuario"
+                    placeholder="Buscar usuario..."
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="filtroEstado">
+                    Estado
+                </label>
+
+                <select id="filtroEstado">
+
+                    <option value="">
+                        Todos
+                    </option>
+
+                    <option value="1">
+                        Activa
+                    </option>
+
+                    <option value="0">
+                        Cerrada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="filtroFecha">
+                    Fecha de inicio
+                </label>
+
+                <input
+                    type="date"
+                    id="filtroFecha"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTADOR
+        ====================================== -->
+
+        <p class="contador">
+            Registros encontrados:
+            <strong id="totalRegistros">
+                0
+            </strong>
+        </p>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <div class="tabla-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Correo</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Estado</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tablaSesiones">
+
+                    <tr>
+                        <td colspan="5">
+                            Cargando sesiones...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+    <script src="sesiones.js"></script>
+
+</body>
+
+</html>

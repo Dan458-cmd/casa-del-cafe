@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard General - Casa del Café</title>
+
+    <script src="/libs/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>📊 Dashboard General</h1>
+                <p>Resumen general del proceso de producción de café</p>
+            </div>
+
+            <button
+                type="button"
+                onclick="logout()"
+                class="btn-logout">
+                Cerrar sesión
+            </button>
+
+        </header>
+
+        <nav class="admin-nav">
+
+    <a href="index.html">
+        📊 Dashboard
+    </a>
+
+    <a href="compras.html">
+        ☕ Compras
+    </a>
+
+    <a href="produccion.html">
+        ⚙️ Producción
+    </a>
+
+    <a href="bodega.html">
+        📦 Bodega
+    </a>
+
+    <a href="despacho.html">
+        🚚 Despachos
+    </a>
+
+    <a href="auditoria.html">
+        🛡️ Auditoría
+    </a>
+
+    <a href="sesiones.html">
+    🕐 Sesiones
+    </a>
+
+</nav>
+        <!-- =====================================
+             INDICADORES GENERALES
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <h2>Resumen general</h2>
+
+            <div class="kpi-grid">
+
+                <!-- Actualmente funcional -->
+
+                <div class="kpi-card">
+                    <h3>Total producido</h3>
+
+                    <p id="total">
+                        Cargando...
+                    </p>
+
+                    <span>Libras</span>
+                </div>
+
+
+                <!-- Los conectaremos posteriormente -->
+
+                <div class="kpi-card">
+                    <h3>Total comprado</h3>
+
+                    <p id="totalComprado">
+                        --
+                    </p>
+
+                    <span>Libras</span>
+                </div>
+
+
+                <div class="kpi-card">
+                    <h3>Saldo actual en Bodega</h3>
+
+                    <p id="stockActual">
+                        --
+                    </p>
+
+                    <span>Libras</span>
+                </div>
+
+
+                <div class="kpi-card">
+                    <h3>Total despachado</h3>
+
+                    <p id="totalDespachado">
+                        --
+                    </p>
+
+                    <span>Libras</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PRODUCCIÓN POR PROCESO
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <h2>
+                Producción por Tipo de Proceso
+            </h2>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="graficaProductos">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PRODUCCIÓN POR FECHAS
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <h2>
+                Producción por fechas
+            </h2>
+
+
+            <div class="filtros-dashboard">
+
+                <div>
+
+                    <label for="fechaInicio">
+                        Fecha inicio:
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fechaInicio">
+
+                </div>
+
+
+                <div>
+
+                    <label for="fechaFin">
+                        Fecha fin:
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fechaFin">
+
+                </div>
+
+
+                <button
+                    type="button"
+                    onclick="cargarGraficaFechas()">
+
+                    Filtrar
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="exportarExcel()">
+
+                    Exportar a Excel
+
+                </button>
+
+            </div>
+
+
+            <!-- TOTAL DEL RANGO -->
+
+            <div class="total-rango">
+
+                <span>
+                    Total producido en el rango
+                </span>
+
+                <strong id="totalRango">
+                    0
+                </strong>
+
+                <span>
+                    lb
+                </span>
+
+            </div>
+
+
+            <!-- GRÁFICA -->
+
+            <div class="chart-container">
+
+                <canvas
+                    id="graficaFechas">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ESPACIO PARA NUEVAS GRÁFICAS
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <h2>
+                Indicadores del proceso
+            </h2>
+
+            <div class="dashboard-charts-grid">
+
+
+                <!-- ESTADO DE PARTIDAS -->
+
+                <div class="chart-card">
+
+                    <h3>
+                        Estado de partidas
+                    </h3>
+
+                    <div class="chart-small">
+
+                        <canvas
+                            id="graficaEstados">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STOCK -->
+
+                <div class="chart-card">
+
+                    <h3>Saldo en Bodega por proceso</h3>
+
+                    <div class="chart-small">
+
+                        <canvas
+                            id="graficaStock">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MERMA -->
+
+                <div class="chart-card">
+
+                    <h3>
+                        Merma por proceso
+                    </h3>
+
+                    <div class="chart-small">
+
+                        <canvas
+                            id="graficaMerma">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESPACHOS -->
+
+                <div class="chart-card">
+
+                    <h3>
+                        Despachos
+                    </h3>
+
+                    <div class="chart-small">
+
+                        <canvas
+                            id="graficaDespachos">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

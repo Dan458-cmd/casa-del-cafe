@@ -1,0 +1,720 @@
+/* =========================================
+   GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color: #eef1ed;
+
+    color: #2f332f;
+}
+
+
+/* =========================================
+   PÁGINA
+========================================= */
+
+.pagina-reporte {
+    width: 95%;
+    max-width: 1350px;
+
+    margin: 35px auto;
+}
+
+
+/* =========================================
+   REPORTE
+========================================= */
+
+.reporte {
+    padding: 35px;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 18px
+        rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.reporte-header {
+    text-align: center;
+
+    margin-bottom: 28px;
+
+    padding-bottom: 22px;
+
+    border-bottom:
+        2px solid #e3e7e2;
+}
+
+.icono-reporte {
+    margin-bottom: 5px;
+
+    font-size: 30px;
+}
+
+.reporte-header h1 {
+    margin: 0;
+
+    color: #3e5f38;
+
+    font-size: 30px;
+}
+
+.reporte-header h2 {
+    margin: 7px 0;
+
+    color: #7a5b3a;
+
+    font-size: 20px;
+
+    font-weight: 600;
+}
+
+.reporte-header p {
+    margin: 8px 0 0;
+
+    color: #6e756d;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   CONTROLES
+========================================= */
+
+.panel-controles {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 28px;
+
+    padding: 20px;
+
+    background-color: #f5f7f4;
+
+    border:
+        1px solid #dfe4dc;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   FECHA
+========================================= */
+
+.filtro-fecha {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 220px;
+}
+
+.filtro-fecha label {
+    margin-bottom: 7px;
+
+    color: #414741;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.filtro-fecha input {
+    min-height: 43px;
+
+    padding: 9px 12px;
+
+    border:
+        1px solid #ccd3cb;
+
+    border-radius: 7px;
+
+    background-color: white;
+
+    font-size: 14px;
+}
+
+.filtro-fecha input:focus {
+    outline: none;
+
+    border-color: #4d7c45;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(77, 124, 69, 0.12);
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.acciones {
+    display: flex;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.acciones button {
+    min-height: 43px;
+
+    padding: 10px 17px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        transform 0.15s;
+}
+
+.acciones button:hover {
+    transform:
+        translateY(-1px);
+}
+
+
+/* GENERAR */
+
+.btn-generar {
+    background-color: #3f7040;
+}
+
+.btn-generar:hover {
+    background-color: #315b32;
+}
+
+
+/* REGRESAR */
+
+.btn-regresar {
+    background-color: #6b563d;
+}
+
+.btn-regresar:hover {
+    background-color: #594733;
+}
+
+
+/* IMPRIMIR */
+
+.btn-imprimir {
+    background-color: #4a6572;
+}
+
+.btn-imprimir:hover {
+    background-color: #394f59;
+}
+
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+.titulo-seccion {
+    margin-bottom: 15px;
+}
+
+.titulo-seccion h3 {
+    margin: 0 0 5px;
+
+    color: #3d5e38;
+
+    font-size: 20px;
+}
+
+.titulo-seccion p {
+    margin: 0;
+
+    color: #777d76;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESUMEN
+========================================= */
+
+.resumen-contenedor {
+    margin-bottom: 28px;
+
+    padding: 22px;
+
+    background-color: #fafbf9;
+
+    border:
+        1px solid #dfe4dc;
+
+    border-radius: 10px;
+}
+
+
+/* El contenido de este div lo genera JS */
+
+#resumen {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+
+/*
+   Si reporte-despachos.js genera <p>,
+   automáticamente se convierten en tarjetas.
+*/
+
+#resumen p {
+    margin: 0;
+
+    padding: 15px;
+
+    background-color: white;
+
+    border:
+        1px solid #e0e4de;
+
+    border-radius: 8px;
+
+    color: #5d655c;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+#resumen strong {
+    color: #3e5f38;
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   DATOS
+========================================= */
+
+.seccion-datos {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   TABLA
+========================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border:
+        1px solid #dfe3dc;
+
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+
+    min-width: 1100px;
+
+    border-collapse: collapse;
+
+    background-color: white;
+}
+
+thead {
+    background-color: #405f3b;
+
+    color: white;
+}
+
+th,
+td {
+    padding: 11px 8px;
+
+    border-bottom:
+        1px solid #e2e5e0;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    font-size: 12px;
+}
+
+th {
+    font-weight: 600;
+
+    white-space: normal;
+}
+
+td {
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition:
+        background-color 0.15s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9f7;
+}
+
+tbody tr:hover {
+    background-color: #f0f4ee;
+}
+
+
+/* =========================================
+   PIE
+========================================= */
+
+.pie-reporte {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 25px;
+
+    padding-top: 13px;
+
+    border-top:
+        1px solid #e1e4df;
+
+    color: #858b84;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .panel-controles {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .filtro-fecha {
+        width: 100%;
+    }
+
+    .acciones {
+        justify-content: stretch;
+    }
+
+    .acciones button {
+        flex: 1;
+    }
+
+    #resumen {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .pagina-reporte {
+        width: 96%;
+
+        margin: 20px auto;
+    }
+
+    .reporte {
+        padding: 20px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones button {
+        width: 100%;
+    }
+
+    #resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .pie-reporte {
+        flex-direction: column;
+
+        gap: 4px;
+
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   IMPRESIÓN
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 9mm;
+    }
+
+    body {
+        background: white;
+
+        color: #000;
+    }
+
+    .pagina-reporte {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+    .reporte {
+        padding: 0;
+
+        border-radius: 0;
+
+        box-shadow: none;
+    }
+
+
+    /* Ocultar controles */
+
+    .panel-controles {
+        display: none !important;
+    }
+
+
+    /* =====================================
+       ENCABEZADO
+    ====================================== */
+
+    .reporte-header {
+        margin-bottom: 10px;
+
+        padding-bottom: 6px;
+
+        border-bottom:
+            1px solid #777;
+    }
+
+    .icono-reporte {
+        display: none;
+    }
+
+    .reporte-header h1 {
+        color: #000;
+
+        font-size: 20px;
+    }
+
+    .reporte-header h2 {
+        color: #000;
+
+        font-size: 14px;
+    }
+
+    .reporte-header p {
+        display: none;
+    }
+
+
+    /* =====================================
+       RESUMEN
+    ====================================== */
+
+    .resumen-contenedor {
+        margin-bottom: 10px;
+
+        padding: 8px 10px;
+
+        background: white;
+
+        border:
+            1px solid #aaa;
+
+        border-radius: 0;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+    }
+
+    .resumen-contenedor .titulo-seccion {
+        margin-bottom: 5px;
+    }
+
+    .resumen-contenedor .titulo-seccion h3 {
+        color: #000;
+
+        font-size: 11px;
+    }
+
+    .resumen-contenedor .titulo-seccion p {
+        display: none;
+    }
+
+    #resumen {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 6px;
+    }
+
+    #resumen p {
+        padding: 3px;
+
+        border: none;
+
+        background: transparent;
+
+        color: #000;
+
+        font-size: 8px;
+    }
+
+    #resumen strong {
+        color: #000;
+
+        font-size: 8px;
+    }
+
+
+    /* =====================================
+       TABLA
+    ====================================== */
+
+    .seccion-datos .titulo-seccion {
+        display: none;
+    }
+
+    .table-container {
+        overflow: visible;
+
+        border: none;
+
+        border-radius: 0;
+    }
+
+    table {
+        width: 100%;
+
+        min-width: 0;
+
+        table-layout: fixed;
+    }
+
+    thead {
+        display: table-header-group;
+
+        background: transparent !important;
+
+        color: #000;
+    }
+
+    th,
+    td {
+        padding: 4px 3px;
+
+        border:
+            1px solid #aaa;
+
+        color: #000;
+
+        font-size: 7px;
+
+        line-height: 1.2;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+    }
+
+    th {
+        font-weight: bold;
+    }
+
+    tbody tr:nth-child(even),
+    tbody tr:hover {
+        background: transparent;
+    }
+
+    tr {
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+    }
+
+
+    /* =====================================
+       PIE
+    ====================================== */
+
+    .pie-reporte {
+        margin-top: 8px;
+
+        padding-top: 5px;
+
+        color: #555;
+
+        font-size: 7px;
+    }
+
+}

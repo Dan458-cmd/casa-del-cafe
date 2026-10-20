@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Consulta de Partida</title>
+
+    <link
+        rel="stylesheet"
+        href="consulta-partida.css"
+    >
+
+</head>
+
+<body>
+
+    <main class="contenedor-consulta">
+
+        <header class="encabezado">
+
+            <div class="icono-cafe">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <p>
+                Información de la partida
+            </p>
+
+        </header>
+
+
+        <!-- CARGANDO -->
+
+        <div
+            id="cargando"
+            class="mensaje"
+        >
+            Consultando partida...
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="mensaje error oculto"
+        >
+        </div>
+
+
+        <!-- INFORMACIÓN -->
+
+        <section
+            id="fichaPartida"
+            class="ficha oculto"
+        >
+
+            <div class="partida-principal">
+
+                <span class="etiqueta">
+                    Partida
+                </span>
+
+                <h2 id="numeroPartida">
+                    -
+                </h2>
+
+                <span
+                    id="estadoPartida"
+                    class="estado"
+                >
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="datos">
+
+                <div class="dato">
+                    <span>Cliente</span>
+                    <strong id="cliente">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Proceso</span>
+                    <strong id="proceso">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Número de lote</span>
+                    <strong id="lote">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Bodega</span>
+                    <strong id="bodega">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="separador"></div>
+
+
+            <h3>
+                Información de almacenamiento
+            </h3>
+
+
+            <div class="datos">
+
+                <div class="dato">
+                    <span>Peso recibido</span>
+                    <strong id="pesoRecibido">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Sacos</span>
+                    <strong id="sacos">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Quintales</span>
+                    <strong id="quintales">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Humedad</span>
+                    <strong id="humedad">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Merma</span>
+                    <strong id="merma">-</strong>
+                </div>
+
+                <div class="dato">
+                    <span>Saldo generado</span>
+                    <strong id="saldo">-</strong>
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="btnConciliacion"
+                class="btn-conciliacion"
+            >
+                ⚖️ Realizar conciliación física
+            </button>
+
+            <!-- ========================================
+     FORMULARIO DE CONCILIACIÓN
+========================================= -->
+
+<section
+    id="seccionConciliacion"
+    class="conciliacion oculto"
+>
+
+    <div class="separador"></div>
+
+    <h3>
+        ⚖️ Conciliación física
+    </h3>
+
+    <p class="texto-ayuda">
+        Compare las existencias registradas
+        en el sistema con las encontradas
+        físicamente en Bodega.
+    </p>
+
+
+    <!-- DATOS DEL SISTEMA -->
+
+    <div class="resumen-sistema">
+
+        <h4>
+            Registrado en el sistema
+        </h4>
+
+        <div class="datos">
+
+            <div class="dato">
+
+                <span>
+                    Sacos registrados
+                </span>
+
+                <strong
+                    id="sacosSistema"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    Peso registrado
+                </span>
+
+                <strong
+                    id="pesoSistema"
+                >
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DATOS FÍSICOS -->
+
+    <div class="formulario-conciliacion">
+
+        <h4>
+            Verificación física
+        </h4>
+
+
+        <label for="sacosFisicos">
+            Sacos encontrados
+        </label>
+
+        <input
+            type="number"
+            id="sacosFisicos"
+            min="0"
+            step="1"
+            placeholder="Ej. 18"
+        >
+
+
+        <label for="pesoFisico">
+            Peso encontrado (lb)
+        </label>
+
+        <input
+            type="number"
+            id="pesoFisico"
+            min="0"
+            step="0.01"
+            placeholder="Ej. 1750"
+        >
+
+
+        <label for="observacion">
+            Observación
+        </label>
+
+        <textarea
+            id="observacion"
+            rows="3"
+            maxlength="255"
+            placeholder="Observación opcional"
+        ></textarea>
+
+
+        <button
+            type="button"
+            id="btnGuardarConciliacion"
+            class="btn-guardar-conciliacion"
+        >
+            Guardar conciliación
+        </button>
+
+    </div>
+
+
+    <!-- RESULTADO -->
+
+    <div
+        id="resultadoConciliacion"
+        class="resultado-conciliacion oculto"
+    >
+    </div>
+
+
+    <!-- HISTORIAL -->
+
+    <div class="historial-conciliacion">
+
+        <h4>
+            Historial de verificaciones
+        </h4>
+
+        <div
+            id="listaConciliaciones"
+            class="lista-conciliaciones"
+        >
+
+            Sin conciliaciones registradas.
+
+        </div>
+
+    </div>
+
+</section>
+
+        </section>
+
+
+        <footer>
+
+            Sistema de Optimización de Procesos
+
+        </footer>
+
+    </main>
+
+
+    <script src="consulta-partida.js"></script>
+
+</body>
+
+</html>

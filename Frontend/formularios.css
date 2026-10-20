@@ -1,0 +1,150 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eef3f3;
+    color: #333;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.encabezado h1 {
+    color: #207a34;
+    margin-bottom: 8px;
+}
+
+.encabezado h2 {
+    color: #207a34;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* Dos columnas únicamente donde sea necesario */
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Cada campo */
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+/* Inputs */
+.campo input,
+.campo select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #207a34;
+}
+
+.campo input[readonly] {
+    background-color: #f2f2f2;
+}
+
+.campo small {
+    margin-top: 5px;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+/* Transferencia */
+.datos-transferencia {
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background-color: #f6f8f6;
+
+    border-left: 5px solid #207a34;
+
+    border-radius: 8px;
+}
+
+.datos-transferencia h3 {
+    margin-top: 0;
+    color: #207a34;
+}
+
+/* Botón */
+button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background-color: #207a34;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #176029;
+}
+
+/* Móvil */
+@media (max-width: 650px) {
+
+    .fila {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor {
+        width: 95%;
+        padding: 20px;
+    }
+}

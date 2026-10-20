@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Bodega</title>
+
+    <link
+        rel="stylesheet"
+        href="bodega.css"
+    >
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <h1>
+            Gestión de Bodega
+        </h1>
+
+        <h2>
+            Casa del Café
+        </h2>
+
+        <button
+    type="button"
+    id="btnCerrarSesionBodega"
+    class="btn-cerrar-sesion-bodega"
+    onclick="cerrarSesionBodega()"
+>
+    Cerrar sesión
+</button>
+
+    </header>
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <nav
+        class="admin-nav"
+        id="adminNav"
+    >
+
+        <a href="index.html">
+            📊 Dashboard
+        </a>
+
+        <a href="compras.html">
+            ☕ Compras
+        </a>
+
+        <a href="produccion.html">
+            ⚙️ Producción
+        </a>
+
+        <a
+            href="bodega.html"
+            class="activo"
+        >
+            📦 Bodega
+        </a>
+
+        <a href="despacho.html">
+            🚚 Despachos
+        </a>
+
+        
+
+    </nav>
+
+
+    <!-- =====================================
+         PARTIDAS EN BODEGA
+    ====================================== -->
+
+    <section class="seccion">
+
+        <div class="titulo-seccion">
+
+            <div>
+
+                <h3>
+                    Partidas en Bodega
+                </h3>
+
+                <p>
+                    Consulte las partidas almacenadas,
+                    registre pesajes y gestione los datos
+                    de almacenamiento.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTES -->
+
+        <div class="acciones-reportes">
+
+            <button
+                type="button"
+                id="btnReporteBodega"
+                class="btn-reporte"
+            >
+                📊 Reporte diario
+            </button>
+
+            <button
+                type="button"
+                id="btnReporteTotal"
+                class="btn-reporte-total"
+            >
+                📊 Reporte total
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             BUSCADOR
+        ====================================== -->
+
+        <div class="buscador-bodega">
+
+            <label for="buscarBodega">
+                🔎 Buscar partida
+            </label>
+
+            <div class="buscador-controles">
+
+                <input
+                    type="text"
+                    id="buscarBodega"
+                    placeholder="Número de partida o cliente"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="btnLimpiarBusqueda"
+                    class="btn-limpiar"
+                >
+                    Limpiar
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Partida</th>
+                        <th>Cliente</th>
+                        <th>Proceso</th>
+                        <th>Peso entrada Producción</th>
+                        <th>Peso esperado</th>
+                        <th>Peso recibido</th>
+                        <th>Merma</th>
+                        <th>Quintales</th>
+                        <th>Sacos</th>
+                        <th>Saldo anterior</th>
+                        <th>Saldo utilizado</th>
+                        <th>Saldo generado</th>
+                        <th>Número de lote</th>
+                        <th>Número de bodega</th>
+                        <th>Humedad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tablaBodega">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PESAJE
+    ====================================== -->
+
+    <section class="seccion seccion-pesaje">
+
+        <div class="titulo-seccion">
+
+            <h3 id="tituloPesaje">
+                ⚖️ Registrar pesaje de Bodega
+            </h3>
+
+            <p>
+                Seleccione una partida de la tabla para
+                registrar el peso real recibido.
+            </p>
+
+        </div>
+
+
+        <form id="formPesaje">
+
+            <input
+                type="hidden"
+                id="pesaje_id_bodega"
+            >
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesaje_partida">
+                        Partida
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesaje_partida"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="pesaje_cliente">
+                        Cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesaje_cliente"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesaje_proceso">
+                        Tipo de proceso
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesaje_proceso"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="pesaje_peso_entrada">
+                        Peso que ingresó a Producción
+                    </label>
+
+                    <div class="campo-unidad">
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            id="pesaje_peso_entrada"
+                            readonly
+                        >
+
+                        <span>lb</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesaje_peso_esperado">
+                        Peso esperado después del proceso
+                    </label>
+
+                    <div class="campo-unidad">
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            id="pesaje_peso_esperado"
+                            readonly
+                        >
+
+                        <span>lb</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="peso_recibido_bodega">
+                        Peso real recibido en Bodega
+                    </label>
+
+                    <div class="campo-unidad">
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            id="peso_recibido_bodega"
+                            required
+                        >
+
+                        <span>lb</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="pesaje_numero_lote">
+                        Número de lote
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesaje_numero_lote"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="pesaje_numero_bodega">
+                        Número de bodega
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pesaje_numero_bodega"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="campo campo-mitad">
+
+                <label for="pesaje_humedad">
+                    Humedad
+                </label>
+
+                <div class="campo-unidad">
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        id="pesaje_humedad"
+                    >
+
+                    <span>%</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="acciones-formulario">
+
+                <button
+                    type="submit"
+                    class="btn-guardar"
+                >
+                    ⚖️ Registrar pesaje
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================
+         EDITAR BODEGA
+    ====================================== -->
+
+    <section class="seccion seccion-edicion">
+
+        <div class="titulo-seccion">
+
+            <h3 id="tituloFormulario">
+                ✏️ Editar datos de Bodega
+            </h3>
+
+            <p>
+                Modifique los datos complementarios
+                de una partida almacenada.
+            </p>
+
+        </div>
+
+
+        <form id="formBodega">
+
+            <input
+                type="hidden"
+                id="id_bodega"
+            >
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="numero_lote">
+                        Número de lote
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numero_lote"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="numero_bodega">
+                        Número de bodega
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numero_bodega"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="campo campo-mitad">
+
+                <label for="humedad">
+                    Humedad
+                </label>
+
+                <div class="campo-unidad">
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="humedad"
+                    >
+
+                    <span>%</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="descripcion">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcion"
+                    rows="4"
+                    placeholder="Ingrese una descripción"
+                ></textarea>
+
+            </div>
+
+
+            <div class="acciones-formulario">
+
+                <button
+                    type="submit"
+                    class="btn-guardar"
+                >
+                    💾 Guardar cambios
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================
+     RESULTADO DEL PESAJE
+====================================== -->
+
+<div
+    id="modalResultadoPesaje"
+    class="modal-resultado-pesaje"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloResultadoPesaje"
+    aria-hidden="true"
+>
+    <div class="resultado-pesaje-contenido">
+
+        <div class="resultado-encabezado">
+            <div class="resultado-icono">✓</div>
+
+            <h3 id="tituloResultadoPesaje">
+                Pesaje registrado correctamente
+            </h3>
+
+            <p>
+                Resumen del registro de Bodega
+            </p>
+        </div>
+
+        <div class="resultado-cuerpo">
+
+            <h4>Información del pesaje</h4>
+
+            <div class="resultado-grid">
+
+                <div class="resultado-dato">
+                    <span>Peso de entrada</span>
+                    <strong id="resPesoEntrada">-</strong>
+                </div>
+
+                <div class="resultado-dato">
+                    <span>Peso recibido</span>
+                    <strong id="resPesoRecibido">-</strong>
+                </div>
+
+                <div class="resultado-dato">
+                    <span>Merma</span>
+                    <strong id="resMerma">-</strong>
+                </div>
+
+                <div class="resultado-dato">
+                    <span>Quintales recibidos</span>
+                    <strong id="resQuintales">-</strong>
+                </div>
+
+            </div>
+
+            <h4>Distribución del café</h4>
+
+            <div class="resultado-sacos">
+                <span>📦 Sacos completos</span>
+                <strong id="resSacos">-</strong>
+            </div>
+
+            <h4>Control de inventario</h4>
+
+            <div class="resultado-inventario">
+
+                <div>
+                    <span>Saldo anterior</span>
+                    <strong id="resSaldoAnterior">-</strong>
+                </div>
+
+                <div>
+                    <span>Saldo utilizado</span>
+                    <strong id="resSaldoUtilizado">-</strong>
+                </div>
+
+                <div class="resultado-saldo-final">
+                    <span>Saldo actual</span>
+                    <strong id="resSaldoActual">-</strong>
+                </div>
+
+            </div>
+
+            <p class="resultado-nota">
+                El pesaje fue registrado en el sistema.
+                Los valores corresponden a los cálculos
+                realizados por Bodega.
+            </p>
+
+        </div>
+
+        <div class="resultado-pie">
+            <button
+                type="button"
+                id="btnCerrarResultadoPesaje"
+                class="btn-cerrar-resultado"
+            >
+                Aceptar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================
+     CÓDIGO QR
+====================================== -->
+
+<div
+    id="modalQR"
+    class="modal-qr"
+>
+    <div class="modal-qr-contenido">
+
+        <button
+            type="button"
+            class="btn-cerrar-qr"
+            onclick="cerrarQR()"
+        >
+            ×
+        </button>
+
+        <h3>
+            Código QR de la partida
+        </h3>
+
+        <p id="qrPartida"></p>
+
+        <div id="codigoQR"></div>
+
+        <div class="qr-datos">
+
+            <p>
+                <strong>Lote:</strong>
+                <span id="qrLote"></span>
+            </p>
+
+            <p>
+                <strong>Bodega:</strong>
+                <span id="qrBodega"></span>
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-imprimir-qr"
+            onclick="imprimirQR()"
+        >
+            🖨️ Imprimir QR
+        </button>
+
+    </div>
+</div>
+
+<script src="/libs/qrcode.min.js"></script>
+
+<!-- ========================================
+     MODAL CONFIRMAR DESPACHO
+======================================== -->
+
+<div
+    id="modalConfirmarDespacho"
+    class="modal-confirmar-despacho"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloConfirmarDespacho"
+    hidden
+>
+    <div class="modal-despacho-contenido">
+
+        <div class="modal-despacho-encabezado">
+
+            <div class="modal-despacho-icono">
+                🚚
+            </div>
+
+            <h3 id="tituloConfirmarDespacho">
+                Confirmar despacho
+            </h3>
+
+            <p>
+                Verifique los datos antes de despachar
+                la partida.
+            </p>
+
+        </div>
+
+        <form id="formConfirmarDespacho">
+
+            <div class="modal-despacho-cuerpo">
+
+                <div class="modal-despacho-dato">
+                    <span>Número de partida</span>
+                    <strong id="despachoNumeroPartida">-</strong>
+                </div>
+
+                <div class="modal-despacho-dato">
+                    <span>Estado actual</span>
+                    <strong>En Bodega</strong>
+                </div>
+
+                <div class="modal-despacho-dato">
+                    <span>Nuevo estado</span>
+                    <strong>Despachado</strong>
+                </div>
+
+                <div class="modal-despacho-campo">
+
+                    <label for="despachoFecha">
+                        Fecha del despacho
+                    </label>
+
+                    <input
+                        type="date"
+                        id="despachoFecha"
+                        required
+                    >
+
+                </div>
+
+                <div class="modal-despacho-campo">
+
+                    <label for="despachoDireccion">
+                        Dirección de entrega
+                    </label>
+
+                    <textarea
+                        id="despachoDireccion"
+                        rows="3"
+                        placeholder="Ingrese la dirección donde se entregará el café"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <p class="modal-despacho-nota">
+                    Al confirmar, la partida cambiará
+                    al estado Despachado.
+                </p>
+
+                <p
+                    id="errorConfirmarDespacho"
+                    class="modal-despacho-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+            </div>
+
+            <div class="modal-despacho-pie">
+
+                <button
+                    type="button"
+                    id="btnCancelarDespacho"
+                    class="btn-cancelar-despacho"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="btnConfirmarDespacho"
+                    class="btn-confirmar-despacho"
+                >
+                    Confirmar despacho
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ========================================
+     NOTIFICACIÓN DE DESPACHO EXITOSO
+======================================== -->
+
+<div
+    id="notificacionDespacho"
+    class="notificacion-despacho"
+    role="status"
+    aria-live="polite"
+>
+    <span class="notificacion-despacho-icono">
+        ✓
+    </span>
+
+    <div>
+        <strong>
+            Despacho realizado correctamente
+        </strong>
+
+        <p id="mensajeNotificacionDespacho"></p>
+    </div>
+</div>
+
+<script src="bodega.js"></script>
+
+
+
+
+</body>
+
+</html>

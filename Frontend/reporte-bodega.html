@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reporte Diario de Bodega | Casa del Café</title>
+
+    <link
+        rel="stylesheet"
+        href="reporte-bodega.css"
+    >
+
+</head>
+
+<body>
+
+<main class="pagina-reporte">
+
+    <section class="reporte">
+
+        <!-- =====================================
+             ENCABEZADO
+        ====================================== -->
+
+        <header class="reporte-header">
+
+            <div class="icono-reporte">
+                ☕
+            </div>
+
+            <h1>
+                Casa del Café
+            </h1>
+
+            <h2>
+                Reporte Diario de Bodega
+            </h2>
+
+            <p>
+                Control de partidas, pesaje, merma,
+                sacos y saldos registrados en Bodega.
+            </p>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTROLES
+        ====================================== -->
+
+        <section class="panel-controles">
+
+            <div class="filtro-fecha">
+
+                <label for="fechaReporte">
+                    Fecha del reporte
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaReporte"
+                >
+
+            </div>
+
+
+            <div class="acciones">
+
+                <button
+                    type="button"
+                    id="btnGenerar"
+                    class="btn-generar"
+                >
+                    📊 Generar reporte
+                </button>
+
+                <button
+                    type="button"
+                    id="btnRegresar"
+                    class="btn-regresar"
+                >
+                    ← Regresar a Bodega
+                </button>
+
+                <button
+                    type="button"
+                    id="btnImprimir"
+                    class="btn-imprimir"
+                >
+                    🖨️ Imprimir
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FECHA DEL REPORTE
+        ====================================== -->
+
+        <div class="encabezado-resultado">
+
+            <h3 id="tituloReporte"></h3>
+
+        </div>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <section class="seccion-datos">
+
+            <div class="titulo-seccion">
+
+                <h3>
+                    Movimientos de Bodega
+                </h3>
+
+                <p>
+                    Detalle de las partidas registradas
+                    durante la fecha seleccionada.
+                </p>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha</th>
+                            <th>Partida</th>
+                            <th>Cliente</th>
+                            <th>Proceso</th>
+
+                            <th>
+                                Peso entrada Producción
+                            </th>
+
+                            <th>
+                                Peso esperado
+                            </th>
+
+                            <th>
+                                Peso recibido
+                            </th>
+
+                            <th>Merma</th>
+
+                            <th>Quintales</th>
+
+                            <th>Sacos</th>
+
+                            <th>
+                                Saldo anterior
+                            </th>
+
+                            <th>
+                                Saldo utilizado
+                            </th>
+
+                            <th>
+                                Saldo generado
+                            </th>
+
+                            <th>Lote</th>
+
+                            <th>Bodega</th>
+
+                            <th>Humedad</th>
+
+                            <th>Estado</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tablaReporte">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESUMEN GENERAL
+        ====================================== -->
+
+        <section class="totales">
+
+            <div class="titulo-resumen">
+
+                <h3>
+                    Resumen de Bodega
+                </h3>
+
+                <p>
+                    Totales correspondientes a los
+                    registros de la fecha seleccionada.
+                </p>
+
+            </div>
+
+
+            <div class="resumen-grid">
+
+                <div class="resumen-item">
+
+                    <span>
+                        Total de partidas
+                    </span>
+
+                    <strong id="totalPartidas">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Total de sacos
+                    </span>
+
+                    <strong id="totalSacos">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso entrada a Producción
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalPesoEntrada">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso esperado en Bodega
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalPesoEsperado">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item">
+
+                    <span>
+                        Peso recibido en Bodega
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalPesoRecibido">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumen-item resumen-merma">
+
+                    <span>
+                        Merma total
+                    </span>
+
+                    <div class="valor-unidad">
+
+                        <strong id="totalMerma">
+                            0.00
+                        </strong>
+
+                        <small>lb</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 SALDOS
+            ====================================== -->
+
+            <div class="saldos">
+
+                <div class="titulo-saldos">
+
+                    <h3>
+                        Saldo actual por proceso
+                    </h3>
+
+                    <p>
+                        Existencia disponible según
+                        el tipo de procesamiento.
+                    </p>
+
+                </div>
+
+
+                <div class="saldos-grid">
+
+                    <div class="saldo-item">
+
+                        <span>
+                            Lavado
+                        </span>
+
+                        <div>
+
+                            <strong id="saldoLavado">
+                                0.00
+                            </strong>
+
+                            <small>lb</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="saldo-item">
+
+                        <span>
+                            Natural
+                        </span>
+
+                        <div>
+
+                            <strong id="saldoNatural">
+                                0.00
+                            </strong>
+
+                            <small>lb</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="saldo-item">
+
+                        <span>
+                            Honey
+                        </span>
+
+                        <div>
+
+                            <strong id="saldoHoney">
+                                0.00
+                            </strong>
+
+                            <small>lb</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PIE
+        ====================================== -->
+
+        <footer class="pie-reporte">
+
+            <span>
+                Casa del Café
+            </span>
+
+            <span>
+                Sistema de Gestión de Producción
+            </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script src="reporte-bodega.js"></script>
+
+</body>
+
+</html>

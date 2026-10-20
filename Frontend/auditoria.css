@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-color: #eef1ed;
+    color: #2f352f;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.encabezado h1 {
+    margin: 0 0 6px;
+    color: #3e5f38;
+}
+
+.encabezado p {
+    margin: 0;
+    color: #667066;
+}
+
+.btn-volver {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    background-color: #6b563d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-volver:hover {
+    opacity: 0.9;
+}
+
+
+/* ========================================
+   FILTROS
+======================================== */
+
+.panel-filtros {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(180px, 1fr));
+    gap: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #f5f7f4;
+    border-radius: 10px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-weight: bold;
+    color: #405f3b;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cfd6ce;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   RESUMEN
+======================================== */
+
+.resumen {
+    margin-bottom: 12px;
+    color: #4a574a;
+}
+
+.resumen strong {
+    color: #3e5f38;
+}
+
+
+/* ========================================
+   TABLA
+======================================== */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #3e5f38;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #dde2dc;
+}
+
+tbody tr:hover {
+    background-color: #f5f7f4;
+}
+
+.mensaje-tabla {
+    text-align: center;
+    padding: 30px;
+    color: #6c746c;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .panel-filtros {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .panel-filtros {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Despachos</title>
+
+    <link
+        rel="stylesheet"
+        href="despacho.css"
+    >
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <h1>
+            Gestión de Despachos
+        </h1>
+
+        <h2>
+            Casa del Café
+        </h2>
+
+    </header>
+
+
+    <!-- =====================================
+         NAVEGACIÓN
+    ====================================== -->
+
+    <nav
+        class="admin-nav"
+        id="adminNav"
+    >
+
+        <a href="index.html">
+            📊 Dashboard
+        </a>
+
+        <a href="compras.html">
+            ☕ Compras
+        </a>
+
+        <a href="produccion.html">
+            ⚙️ Producción
+        </a>
+
+        <a href="bodega.html">
+            📦 Bodega
+        </a>
+
+        <a
+            href="despacho.html"
+            class="activo"
+        >
+            🚚 Despachos
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================
+         LISTADO DE DESPACHOS
+    ====================================== -->
+
+    <section class="seccion">
+
+        <div class="titulo-seccion">
+
+            <h3>
+                Listado de Despachos
+            </h3>
+
+            <p>
+                Consulte los despachos realizados y
+                localice registros por partida, proceso,
+                lote, bodega o dirección.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             REPORTE
+        ====================================== -->
+
+        <div class="acciones-reportes">
+
+            <button
+                type="button"
+                id="btnReporteDespachos"
+                class="btn-reporte"
+            >
+                📊 Reporte diario de Despachos
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             BUSCADOR
+        ====================================== -->
+
+        <div class="buscador-despachos">
+
+            <label for="buscarDespacho">
+                🔎 Buscar despacho
+            </label>
+
+            <div class="buscador-controles">
+
+                <input
+                    type="text"
+                    id="buscarDespacho"
+                    placeholder="Partida, proceso, lote, bodega o dirección"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="btnLimpiarBusquedaDespacho"
+                    class="btn-limpiar"
+                >
+                    Limpiar
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             TABLA
+        ====================================== -->
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Partida</th>
+                        <th>Proceso</th>
+                        <th>Peso recibido Bodega</th>
+                        <th>Sacos despachados</th>
+                        <th>Peso despachado</th>
+                        <th>Lote</th>
+                        <th>Bodega</th>
+                        <th>Dirección</th>
+                        <th>Estado</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tablaDespachos">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="despacho.js"></script>
+
+</body>
+
+</html>
