@@ -1408,7 +1408,7 @@ formConfirmarDespacho.addEventListener(
             // utilizados por el sistema original.
 
             const response = await fetch(
-                `${DESPACHOS_URL}/bodega/${id}`,
+    `${API_UR}/bodega/${id}`,
                 {
                     method: "POST",
 
