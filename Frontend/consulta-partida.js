@@ -6,10 +6,10 @@ const HOST_API =
     window.location.hostname;
 
 const API_BODEGA =
-    `http://${HOST_API}:3001/api/bodega/partida`;
+    "/api/bodega/partida";
 
 const API_CONCILIACIONES =
-    `http://${HOST_API}:3001/api/conciliaciones-bodega`;
+    "/api/conciliaciones-bodega";
 
 const token =
     localStorage.getItem("token");

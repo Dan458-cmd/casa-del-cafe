@@ -1,5 +1,4 @@
-const API_URL =
-    `http://${window.location.hostname}:3001/api/bodega`;
+const API_URL = "/api/bodega";
 
 const DESPACHOS_URL =
     `http://${window.location.hostname}:3001/api/despachos`;
