@@ -1,6 +1,4 @@
-const API_URL =
-    `http://${window.location.hostname}:3001/api/usuarios/login`;
-
+const API_URL = "/api/usuarios/login";
 function login() {
 
     const correo =
