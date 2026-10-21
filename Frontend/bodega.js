@@ -1,7 +1,6 @@
 const API_URL = "/api/bodega";
 
-const DESPACHOS_URL =
-    `http://${window.location.hostname}:3001/api/despachos`;
+const API_UR = "/api/despachos";
 
 const token =
     localStorage.getItem("token");
