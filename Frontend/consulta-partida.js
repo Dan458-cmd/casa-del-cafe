@@ -834,6 +834,90 @@ function mostrarHistorial(
     );
 }
 
+// ========================================
+// CERRAR SESIÓN DESDE CONSULTA QR
+// ========================================
+
+const btnCerrarSesionConsulta =
+    document.getElementById("btnCerrarSesionConsulta");
+
+if (btnCerrarSesionConsulta) {
+
+    btnCerrarSesionConsulta.addEventListener(
+        "click",
+        async function () {
+
+            if (btnCerrarSesionConsulta.disabled) {
+                return;
+            }
+
+            btnCerrarSesionConsulta.disabled = true;
+            btnCerrarSesionConsulta.textContent =
+                "Cerrando sesión...";
+
+            const tokenActual =
+                localStorage.getItem("token");
+
+            const idSesion =
+                localStorage.getItem("id_sesion");
+
+            try {
+
+                if (!tokenActual || !idSesion) {
+                    throw new Error(
+                        "No se encontraron los datos de la sesión."
+                    );
+                }
+
+                const response = await fetch(
+                    "/api/usuarios/logout",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization":
+                                "Bearer " + tokenActual
+                        },
+
+                        body: JSON.stringify({
+                            id_sesion: Number(idSesion)
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "El servidor no confirmó el cierre de sesión."
+                    );
+                }
+
+                // El servidor confirmó el cierre.
+                localStorage.removeItem("token");
+                localStorage.removeItem("usuario");
+                localStorage.removeItem("id_sesion");
+
+                window.location.replace("login.html");
+
+            } catch (error) {
+
+                console.error(
+                    "Error al cerrar sesión:",
+                    error
+                );
+
+                alert(
+                    "No se pudo confirmar el cierre de sesión. " +
+                    "Intente nuevamente."
+                );
+
+                btnCerrarSesionConsulta.disabled = false;
+                btnCerrarSesionConsulta.textContent =
+                    "Cerrar sesión";
+            }
+        }
+    );
+}
 
 // ========================================
 // INICIAR

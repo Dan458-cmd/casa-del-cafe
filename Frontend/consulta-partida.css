@@ -572,3 +572,33 @@ footer {
     }
 
 }
+
+/* ========================================
+   BOTÓN CERRAR SESIÓN - CONSULTA QR
+======================================== */
+
+.btn-cerrar-sesion {
+    display: block;
+    margin: 20px auto 10px;
+    padding: 12px 24px;
+
+    background-color: #35474e;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: #26363c;
+}
+
+.btn-cerrar-sesion:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
